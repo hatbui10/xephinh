@@ -1,2907 +1,1041 @@
 <!DOCTYPE html>
 <html lang="vi">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
-    <title>Cyber Matrix Crypto Pro</title>
-    <style>
-        * { box-sizing: border-box; }
 
-        body {
-            min-height: 100vh;
-            background:
-                radial-gradient(circle at 12% -4%, rgba(255, 0, 127, .18), transparent 34%),
-                radial-gradient(circle at 88% 4%, rgba(0, 240, 255, .13), transparent 32%),
-                radial-gradient(circle at 50% 110%, rgba(255, 145, 64, .08), transparent 38%),
-                linear-gradient(180deg, #05060e 0%, #020207 52%, #07030a 100%);
-            color: #d9fbff;
-            font-family: "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-            margin: 0;
-            padding: 0;
-            overflow-x: hidden;
-            -webkit-user-select: none;
-            user-select: none;
-        }
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+        <meta name="color-scheme" content="dark">
+        <meta name="referrer" content="no-referrer">
+        <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+        <title>Vault Màu Mè · Bản A</title>
 
-        .container {
-            width: min(1040px, calc(100% - 24px));
-            margin: 28px auto 0;
-            padding-bottom: 42px;
-        }
-
-        h3 {
-            color: #ff4da0;
-            text-shadow: 0 0 10px rgba(255, 0, 127, .45);
-            font-size: 15px;
-            margin: 0 0 10px;
-            text-transform: uppercase;
-            letter-spacing: 1.35px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 10px;
-        }
-
-        .status-badge {
-            font-size: 11px;
-            padding: 3px 8px;
-            border-radius: 999px;
-            font-weight: bold;
-            white-space: nowrap;
-        }
-        .status-locked { background: rgba(255, 0, 127, 0.16); border: 1px solid #ff007f; color: #ff4da0; box-shadow: 0 0 8px rgba(255,0,127,.35); }
-        .status-unlocked { background: rgba(0, 255, 100, 0.16); border: 1px solid #00ff64; color: #00ff64; text-shadow: 0 0 5px #00ff64; box-shadow: 0 0 10px rgba(0,255,100,.35); }
-
-        /* ================= PANEL THIẾT LẬP + NÚT BẤM ================= */
-        .panel {
-            border: 1px solid rgba(0, 240, 255, 0.45);
-            background:
-                linear-gradient(180deg, rgba(0, 240, 255, 0.07), rgba(255, 0, 127, 0.035)),
-                #03040a;
-            border-radius: 10px;
-            padding: 10px;
-            margin-bottom: 14px;
-            box-shadow: 0 0 16px rgba(0, 240, 255, 0.13), inset 0 0 22px rgba(0, 240, 255, 0.04);
-        }
-        .panel h3 { margin-top: 0; }
-        .settings-grid {
-            display: grid;
-            grid-template-columns: 1.45fr 1fr;
-            gap: 14px;
-        }
-        @media (max-width: 720px) {
-            .settings-grid { grid-template-columns: 1fr; }
-        }
-        .field { min-width: 0; }
-        .field.field-expanded { grid-column: 1 / -1; }
-        .field-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 8px;
-            margin-bottom: 6px;
-        }
-        .field > label, .field-header > label {
-            display: block;
-            color: #ffffff;
-            font-size: 12px;
-            font-weight: bold;
-            letter-spacing: 1px;
-            text-transform: uppercase;
-            text-shadow: 0 0 5px rgba(255,255,255,.55);
-            margin-bottom: 6px;
-        }
-        .field-header > label { margin-bottom: 0; }
-        .btn-mini-expand {
-            flex: 0 0 auto;
-            appearance: none;
-            background: rgba(0, 240, 255, .09);
-            border: 1px solid rgba(0, 240, 255, .42);
-            border-radius: 999px;
-            color: #8bf7ff;
-            font-family: inherit;
-            font-size: 10px;
-            font-weight: 700;
-            letter-spacing: .35px;
-            padding: 3px 8px;
-            cursor: pointer;
-            transition: background .15s ease, border-color .15s ease, color .15s ease;
-        }
-        .btn-mini-expand:hover {
-            background: rgba(0, 240, 255, .2);
-            border-color: #00f0ff;
-            color: #ffffff;
-        }
-        .btn-mini-expand.expanded {
-            background: rgba(255, 0, 127, .18);
-            border-color: #ff66b2;
-            color: #ffd6eb;
-        }
-        @media (max-width: 720px) {
-            .btn-mini-expand { display: none; }
-        }
-        .cyber-input, .cyber-textarea, .cyber-select {
-            width: 100%;
-            background: #020611;
-            border: 1px solid rgba(0, 240, 255, 0.55);
-            border-radius: 7px;
-            color: #ffffff;
-            caret-color: #ff007f;
-            padding: 9px 10px;
-            font-family: inherit;
-            font-size: 14px;
-            line-height: 1.5;
-            outline: none;
-            -webkit-user-select: text;
-            user-select: text;
-            box-shadow: inset 0 0 12px rgba(0, 240, 255, 0.06);
-            transition: border-color .15s ease, box-shadow .15s ease;
-        }
-        .cyber-textarea {
-            resize: vertical;
-            min-height: 74px;
-            max-height: 520px;
-            overflow-y: auto;
-        }
-        .code-textarea {
-            min-height: 52px;
-            height: 62px;
-            max-height: 460px;
-            font-weight: 700;
-            letter-spacing: .8px;
-            word-break: break-word;
-        }
-        .resizable-wrap {
-            position: relative;
-            width: 100%;
-        }
-        .resizable-wrap .cyber-textarea {
-            display: block;
-            border-radius: 7px 7px 0 0;
-        }
-        /* Thanh kéo chiều cao thân thiện cả chuột lẫn cảm ứng điện thoại */
-        .resize-grip {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            height: 15px;
-            margin-top: -1px;
-            border: 1px solid rgba(0, 240, 255, .36);
-            border-top: none;
-            border-radius: 0 0 7px 7px;
-            background: linear-gradient(180deg, rgba(0, 240, 255, .04), rgba(0, 240, 255, .11));
-            cursor: ns-resize;
-            touch-action: none;
-            -webkit-user-select: none;
-            user-select: none;
-            transition: background .15s ease, border-color .15s ease;
-        }
-        .resize-grip::before {
-            content: "";
-            width: 38px;
-            height: 3px;
-            border-radius: 999px;
-            background: rgba(0, 240, 255, .6);
-            box-shadow: 0 0 6px rgba(0, 240, 255, .42);
-            transition: width .15s ease, background .15s ease;
-        }
-        .resize-grip:hover, .resize-grip.resizing {
-            background: linear-gradient(180deg, rgba(255, 0, 127, .08), rgba(255, 0, 127, .22));
-            border-color: rgba(255, 0, 127, .72);
-        }
-        .resize-grip:hover::before, .resize-grip.resizing::before {
-            width: 56px;
-            background: #ff7ac0;
-            box-shadow: 0 0 9px rgba(255, 0, 127, .72);
-        }
-        .encrypt-action-row {
-            display: flex;
-            flex-wrap: wrap;
-            align-items: center;
-            gap: 10px 14px;
-            margin-top: 14px;
-            padding: 11px 13px;
-            border: 1px solid rgba(255, 0, 127, .52);
-            border-radius: 10px;
-            background: linear-gradient(135deg, rgba(255, 0, 127, .13), rgba(155, 48, 255, .09) 55%, rgba(0, 240, 255, .06));
-            box-shadow: 0 0 16px rgba(255, 0, 127, .14), inset 0 1px 0 rgba(255,255,255,.07);
-        }
-        .btn-encrypt {
-            min-height: 38px;
-            padding: 8px 18px;
-            font-size: 12px;
-            letter-spacing: .8px;
-            flex: 0 0 auto;
-        }
-        .encrypt-action-hint {
-            flex: 1 1 260px;
-            font-size: 11.5px;
-            line-height: 1.5;
-            color: rgba(240, 250, 255, .88);
-        }
-        .cyber-input:focus, .cyber-textarea:focus, .cyber-select:focus {
-            border-color: #ff007f;
-            box-shadow: 0 0 0 2px rgba(255, 0, 127, 0.18), 0 0 14px rgba(255, 0, 127, 0.25), inset 0 0 12px rgba(0,240,255,.06);
-        }
-        .cyber-select { padding: 6px 8px; }
-        .field-row {
-            display: flex;
-            flex-wrap: wrap;
-            align-items: center;
-            gap: 8px 12px;
-            margin-top: 8px;
-            font-size: 12px;
-        }
-        .field-row .cyber-select { width: auto; }
-        .token-count { color: #ffd700; text-shadow: 0 0 5px rgba(255,215,0,.55); font-weight: bold; }
-        .help-text { font-size: 11px; line-height: 1.5; color: rgba(180, 245, 255, 0.78); margin: 6px 0 0; }
-        .form-message { min-height: 18px; margin: 10px 0 0; font-size: 12px; font-weight: bold; line-height: 1.5; }
-        .form-message.success { color: #00ff64; text-shadow: 0 0 6px rgba(0,255,100,.5); }
-        .form-message.warning { color: #ffd166; text-shadow: 0 0 6px rgba(255,209,102,.45); }
-        .form-message.error { color: #ff5577; text-shadow: 0 0 6px rgba(255,0,90,.5); }
-        .code-message { min-height: 18px; margin: 6px 0 0; font-size: 11px; font-weight: bold; line-height: 1.5; }
-        .code-message.success { color: #00ff64; }
-        .code-message.info { color: rgba(180, 245, 255, .86); }
-        .code-message.error { color: #ff5577; }
-        .code-preview {
-            display: flex;
-            flex-wrap: wrap;
-            align-items: center;
-            gap: 5px;
-            min-height: 29px;
-            margin-top: 7px;
-        }
-        .code-chip {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            min-width: 34px;
-            padding: 4px 7px;
-            border: 1px solid #ffd700;
-            border-radius: 999px;
-            background: rgba(255, 215, 0, 0.09);
-            color: #ffd700;
-            font-weight: bold;
-            font-size: 12px;
-            box-shadow: 0 0 8px rgba(255,215,0,.28), inset 0 0 8px rgba(255,215,0,.09);
-        }
-        .code-chip-masked {
-            border-style: dashed;
-            border-color: rgba(255, 215, 0, .48);
-            background: rgba(255, 215, 0, .04);
-            color: rgba(255, 232, 130, .74);
-            letter-spacing: 2px;
-            min-width: 44px;
-            box-shadow: none;
-        }
-        .code-arrow { color: #ff007f; font-weight: bold; text-shadow: 0 0 6px #ff007f; }
-
-        .button-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
-
-        /* Nút bấm nhỏ gọn kiểu 3D: mặt trên bóng sáng, thân gradient dọc,
-           cạnh dưới dày tạo chiều sâu; khi nhấn, nút lún xuống như nút thật */
-        .btn {
-            --btn-edge: #003442;
-            --btn-glow: rgba(0, 240, 255, .28);
-            position: relative;
-            overflow: hidden;
-            appearance: none;
-            min-height: 30px;
-            border: 1px solid #00f0ff;
-            border-bottom: 3px solid var(--btn-edge);
-            border-radius: 8px;
-            padding: 5px 10px;
-            font-family: inherit;
-            font-size: 10px;
-            font-weight: bold;
-            line-height: 1.25;
-            letter-spacing: .55px;
-            text-transform: uppercase;
-            color: #e8fdff;
-            background: linear-gradient(180deg, #24748c 0%, #0a3d55 46%, #031525 100%);
-            box-shadow:
-                inset 0 1px 1px rgba(255,255,255,.55),
-                inset 0 -7px 10px rgba(0,0,0,.42),
-                inset 1px 0 0 rgba(255,255,255,.12),
-                inset -1px 0 0 rgba(0,0,0,.22),
-                0 4px 0 var(--btn-edge),
-                0 7px 13px rgba(0,0,0,.48),
-                0 0 11px var(--btn-glow);
-            text-shadow: 0 1px 2px rgba(0,0,0,.72), 0 0 5px rgba(255,255,255,.22);
-            cursor: pointer;
-            touch-action: manipulation;
-            transform: translateY(0);
-            transition: transform .12s ease, filter .12s ease, box-shadow .12s ease;
-        }
-        /* Lớp bóng kính ở nửa trên của nút 3D */
-        .btn::before {
-            content: "";
-            position: absolute;
-            left: 2px;
-            right: 2px;
-            top: 1px;
-            height: 46%;
-            border-radius: 6px 6px 50% 50%;
-            background: linear-gradient(180deg, rgba(255,255,255,.34), rgba(255,255,255,.03));
-            pointer-events: none;
-        }
-        /* Vệt sáng chạy qua khi rê chuột */
-        .btn::after {
-            content: "";
-            position: absolute;
-            inset: 0;
-            background: linear-gradient(110deg, transparent 25%, rgba(255,255,255,.30) 50%, transparent 75%);
-            transform: translateX(-130%);
-            pointer-events: none;
-        }
-        .btn:hover {
-            transform: translateY(-1px);
-            filter: brightness(1.16) saturate(1.12);
-            box-shadow:
-                inset 0 1px 1px rgba(255,255,255,.58),
-                inset 0 -7px 10px rgba(0,0,0,.42),
-                inset 1px 0 0 rgba(255,255,255,.13),
-                inset -1px 0 0 rgba(0,0,0,.22),
-                0 5px 0 var(--btn-edge),
-                0 9px 16px rgba(0,0,0,.5),
-                0 0 14px var(--btn-glow);
-        }
-        .btn:hover::after { transform: translateX(130%); transition: transform .5s ease; }
-        .btn:active {
-            transform: translateY(3px);
-            filter: brightness(1.2) saturate(1.15);
-            box-shadow:
-                inset 0 2px 5px rgba(0,0,0,.45),
-                inset 0 -3px 7px rgba(0,0,0,.35),
-                0 1px 0 var(--btn-edge),
-                0 3px 7px rgba(0,0,0,.45),
-                0 0 9px var(--btn-glow);
-        }
-        .btn:focus-visible { outline: 2px solid #ffffff; outline-offset: 2px; }
-        .btn-primary {
-            --btn-edge: #430a63;
-            --btn-glow: rgba(255, 0, 127, .42);
-            background: linear-gradient(180deg, #ff8ac2 0%, #ff007f 38%, #9b30ff 76%, #48106f 100%);
-            border-color: #ffb0d3;
-            color: #ffffff;
-        }
-        .btn-cyan {
-            --btn-edge: #004757;
-            --btn-glow: rgba(0, 240, 255, .38);
-            background: linear-gradient(180deg, #7df7ff 0%, #00bfd6 42%, #007aa6 78%, #003d5c 100%);
-            border-color: #a5fbff;
-            color: #ffffff;
-        }
-        .btn-gold {
-            --btn-edge: #6b4700;
-            --btn-glow: rgba(255, 215, 0, .34);
-            background: linear-gradient(180deg, #fff09a 0%, #ffd700 38%, #ce9b00 76%, #705000 100%);
-            border-color: #ffe873;
-            color: #fffbe6;
-        }
-        .btn-ghost {
-            --btn-edge: #00384a;
-            --btn-glow: rgba(0, 240, 255, .22);
-            background: linear-gradient(180deg, rgba(0,240,255,.22), rgba(0,104,135,.22) 48%, rgba(0,10,24,.72));
-        }
-        .btn-danger {
-            --btn-edge: #5a0a1e;
-            --btn-glow: rgba(255, 45, 85, .36);
-            background: linear-gradient(180deg, #ff7a96 0%, #e11d48 42%, #8f0f2e 78%, #470717 100%);
-            border-color: #ff9eb2;
-            color: #fff5f7;
-        }
-        .btn.confirming {
-            --btn-edge: #6e2300;
-            --btn-glow: rgba(255, 136, 0, .58);
-            background: linear-gradient(180deg, #ffd166 0%, #f97316 42%, #b91c1c 80%, #5c0a0a 100%);
-            border-color: #ffe8a3;
-            color: #ffffff;
-        }
-        .btn:disabled {
-            opacity: 0.45;
-            cursor: not-allowed;
-            pointer-events: none;
-            filter: saturate(0.4);
-        }
-
-        /* --- TRẠNG THÁI LƯU RIÊNG TRÊN TRÌNH DUYỆT (localStorage) --- */
-        .saved-notice {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 10px 14px;
-            padding: 10px 13px;
-            margin: 0 0 14px;
-            border: 1px solid rgba(0, 230, 118, .48);
-            border-radius: 12px;
-            background:
-                linear-gradient(135deg, rgba(0, 230, 118, .11), rgba(0, 240, 255, .05) 60%, rgba(2, 10, 12, .9)),
-                #03090b;
-            box-shadow: 0 0 14px rgba(0, 230, 118, .14), inset 0 1px 0 rgba(255,255,255,.06);
-            font-size: 12px;
-            line-height: 1.5;
-            color: #d7ffea;
-        }
-        .saved-notice.is-unlocked-save {
-            border-color: rgba(255, 209, 102, .58);
-            background:
-                linear-gradient(135deg, rgba(255, 209, 102, .12), rgba(255, 120, 64, .05) 60%, rgba(12, 8, 4, .92)),
-                #0a0704;
-            box-shadow: 0 0 14px rgba(255, 209, 102, .14), inset 0 1px 0 rgba(255,255,255,.06);
-            color: #fff1c9;
-        }
-        .saved-notice strong {
-            color: #5dffae;
-            font-weight: 800;
-        }
-        .saved-notice.is-unlocked-save strong {
-            color: #ffd166;
-        }
-        .saved-notice .saved-meta {
-            display: block;
-            margin-top: 2px;
-            font-size: 11px;
-            color: rgba(215, 255, 238, .78);
-        }
-        .saved-notice.is-unlocked-save .saved-meta {
-            color: rgba(255, 238, 194, .82);
-        }
-        .saved-notice .btn { flex: 0 0 auto; }
-
-        .storage-bar {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 10px 14px;
-            margin-top: 12px;
-            padding: 10px 12px;
-            border: 1px solid rgba(0, 240, 255, .28);
-            border-radius: 9px;
-            background: rgba(0, 18, 30, .58);
-        }
-        .storage-bar.is-saved {
-            border-color: rgba(0, 230, 118, .42);
-            background: rgba(0, 28, 18, .45);
-        }
-        .storage-bar.is-blocked, .storage-bar.is-warning {
-            border-color: rgba(255, 190, 92, .48);
-            background: rgba(34, 22, 6, .48);
-        }
-        .storage-bar-info {
-            min-width: 0;
-            flex: 1 1 auto;
-        }
-        .storage-bar-title {
-            display: block;
-            font-size: 11.5px;
-            font-weight: 800;
-            letter-spacing: .7px;
-            text-transform: uppercase;
-            color: #7df7ff;
-            margin-bottom: 2px;
-        }
-        .storage-bar.is-saved .storage-bar-title { color: #5dffae; }
-        .storage-bar.is-blocked .storage-bar-title, .storage-bar.is-warning .storage-bar-title { color: #ffd166; }
-        .storage-bar-text {
-            display: block;
-            font-size: 11px;
-            line-height: 1.5;
-            color: rgba(215, 248, 255, .82);
-        }
-        .storage-bar .button-row {
-            margin-top: 0;
-            flex: 0 0 auto;
-            justify-content: flex-end;
-        }
-        @media (max-width: 620px) {
-            .saved-notice, .storage-bar {
-                flex-direction: column;
-                align-items: stretch;
+        <style>
+            *{box-sizing:border-box}
+            [hidden]{display:none!important}
+            :root{color-scheme:dark;font:16px/1.45 "Segoe UI",system-ui,sans-serif;color:#fff;background:#0f0c29}
+            body{margin:0;min-height:100vh}
+            button,input,textarea,a.btn{font:inherit}
+            button,a.btn{touch-action:manipulation}
+            button{cursor:pointer;color:inherit}
+            button:disabled{opacity:.55;cursor:wait}
+            :focus-visible{outline:3px solid #7feaff;outline-offset:3px}
+            
+            .background{position:fixed;inset:0;overflow:hidden;pointer-events:none}
+            .blob{position:absolute;border-radius:50%;filter:blur(85px);opacity:.52;animation:float 12s ease-in-out infinite}
+            .b1{width:420px;height:420px;background:#ff0080;top:-145px;left:-130px}
+            .b2{width:390px;height:390px;background:#00c9ff;bottom:-110px;right:-95px;animation-delay:-4s}
+            .b3{width:310px;height:310px;background:#7928ca;top:38%;left:59%;animation-delay:-8s}
+            @keyframes float{50%{transform:translateY(-26px)}}
+            @keyframes appear{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+            @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+            
+            main{position:relative;max-width:1150px;margin:auto;padding:24px 18px 48px}
+            header{text-align:center;margin:0 0 22px}
+            h1{margin:0;font-size:clamp(30px,5.5vw,46px)}
+            .rainbow{background:linear-gradient(90deg,#ff56ac,#bf82ff,#31ddff,#65ffb1,#ffe16a);background-clip:text;-webkit-background-clip:text;color:transparent}
+            header p,.small,.empty{color:#c9bfd7}
+            header p{margin:7px 0}
+            .small,.empty{font-size:13px}
+            h2,h3,p{overflow-wrap:anywhere}
+            h2,h3{margin:0}
+            .glass,.user-card,.app-card{
+              background:rgba(46,40,69,.76);backdrop-filter:blur(13px);
+              border:1px solid rgba(255,255,255,.19);box-shadow:0 8px 28px #09051b40
             }
-            .saved-notice .btn, .storage-bar .button-row .btn {
-                width: 100%;
+            .glass{border-radius:20px;padding:clamp(15px,3vw,24px)}
+            .bar,.row{display:flex;align-items:center;flex-wrap:wrap;gap:9px}
+            .bar{justify-content:space-between;margin-bottom:15px}
+            .btn{display:inline-block;border:0;min-height:42px;padding:10px 16px;border-radius:12px;text-decoration:none;text-align:center;font-size:14px;font-weight:700;color:white;transition:.18s}
+            .btn:hover{filter:brightness(1.1);transform:translateY(-1px)}
+            .pink{background:linear-gradient(135deg,#e80079,#7928ca)}
+            .gray{background:#ffffff20}
+            .green{background:linear-gradient(135deg,#11998e,#38ef7d);color:#05291c}
+            .red{background:linear-gradient(135deg,#b82b56,#99382e)}
+            
+            .grid{display:grid;gap:15px;grid-template-columns:repeat(auto-fill,minmax(min(100%,215px),1fr))}
+            .user-card,.app-card{min-width:0;overflow-wrap:anywhere;border-radius:18px;animation:appear .3s ease}
+            .user-card{padding:19px;text-align:center}
+            .user-card:hover,.app-card:hover{border-color:#ffffff65}
+            .avatar,.icon{
+              display:grid;place-items:center;margin:0 auto 8px;
+              background:linear-gradient(135deg,var(--a,#8038ce),var(--b,#00aaca));
+              color:#fff;box-shadow:0 6px 16px #0003
             }
-            .storage-bar .button-row {
-                flex-direction: column;
+            .avatar{width:61px;height:61px;border-radius:50%;font-weight:800;font-size:26px}
+            .icon{width:55px;height:55px;border-radius:16px;font-size:28px}
+            .user-card strong,.face strong{display:block;font-size:18px}
+            .badge{display:inline-block;margin-top:8px;padding:4px 11px;border-radius:24px;background:#104d3c;color:#a3ffd4;font-size:12px}
+            .app-card{border-top:5px solid var(--a);padding:15px}
+            .face{display:block;width:100%;padding:0 0 8px;color:white;background:none;border:0;text-align:center}
+            .app-info{background:#0c0a1c88;border-radius:11px;padding:8px}
+            .line{display:flex;align-items:center;flex-wrap:wrap;gap:4px;margin:4px 0;font-size:13px}
+            .line>span{flex:1 1 85px;min-width:0}
+            .chip{border:0;min-height:30px;padding:4px 7px;border-radius:7px;font-size:12px;background:#285dd3}
+            .eye{background:#7831ad}
+            .empty{display:block;text-align:center;margin:8px 0 0}
+            .edit-link{width:100%;padding:4px;border:0;background:none}
+            .add-card{min-height:175px;text-align:center;border:2px dashed #77dfc18c;background:#15876818}
+            .add-card strong{display:block;font-size:17px}
+            .add-plus{display:block;color:#79ffc1;font-size:39px}
+            #vaultHead{margin-bottom:15px}
+            #vaultHint,#deviceNote{margin:10px 0 0}
+            
+            dialog{width:min(500px,calc(100% - 22px));max-height:89vh;max-height:89dvh;overflow:auto;padding:22px;color:white;background:linear-gradient(145deg,#302249,#1d1936);border:1px solid #9576b28c;border-radius:20px;box-shadow:0 23px 70px #0009}
+            dialog::backdrop{background:#080513bc;backdrop-filter:blur(5px)}
+            dialog h3{margin:0 0 12px;text-align:center}
+            label{display:block;margin:10px 0;color:#e6deef;font-size:14px}
+            input,textarea{display:block;width:100%;min-width:0;margin-top:5px;padding:10px 11px;color:#fff;background:#151125;border:1px solid #6a587a;border-radius:11px;font-size:16px}
+            input:focus,textarea:focus{border-color:#bc79ff}
+            input[readonly]{color:#d4c8df}
+            input[type=color]{height:44px;padding:3px;cursor:pointer}
+            .check{display:flex;align-items:center;gap:8px}
+            .check input{width:20px;height:20px;margin:0}
+            .colors{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+            #iconBtn{font-size:23px;min-width:60px}
+            .field{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr) auto;align-items:center;gap:6px;margin:8px 0}
+            .field input{margin:0}
+            .field button{padding:7px}
+            .msg{color:#ffdd9d;font-size:14px;overflow-wrap:anywhere}
+            .msg:empty{display:none}
+            #emojiGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(44px,1fr));gap:5px;padding:3px;max-height:48vh;overflow:auto}
+            #emojiGrid button{min-height:44px;padding:3px;font-size:23px;background:#ffffff13;border:1px solid transparent;border-radius:10px}
+            #emojiGrid [aria-pressed=true]{background:#67447f;border-color:#cf9aff}
+            #result{margin-top:15px;padding:13px;border:1px solid #a77ac888;border-radius:14px;background:#130f26}
+            #cipher{height:165px;resize:vertical;font:13px/1.5 ui-monospace,monospace}
+            #download{display:block;margin-top:10px;overflow-wrap:anywhere}
+            #toast:not(:empty){position:fixed;bottom:18px;left:50%;transform:translateX(-50%);z-index:5;width:max-content;max-width:92vw;padding:11px 16px;border-radius:11px;background:#10584b;color:#fff;text-align:center}
+            @media(max-width:600px){
+              main{padding:15px 10px calc(24px + env(safe-area-inset-bottom,0px))}
+              .grid{grid-template-columns:minmax(0,1fr)}
+              .bar>.row{width:100%}.bar>.row>.btn{flex:1 1 auto}
+              .btn,.chip,.edit-link{min-height:44px}.chip{min-width:44px}
+              .field{grid-template-columns:minmax(0,1fr) auto}
+              .field input:first-child{grid-column:1/-1}
+              dialog{padding:16px}
             }
-        }
-
-        .current-code-line {
-            margin: 0 auto 12px;
-            padding: 8px 12px;
-            border: 1px solid rgba(255, 215, 0, .28);
-            border-radius: 999px;
-            background: rgba(255, 215, 0, .055);
-            font-size: 12.5px;
-            line-height: 1.5;
-            text-align: center;
-            color: rgba(232, 251, 255, .94);
-        }
-        .current-code-line b { color: #ffd700; text-shadow: 0 0 6px rgba(255,215,0,.6); letter-spacing: 1px; }
-        .drag-hint {
-            margin: 0 0 16px;
-            padding: 10px 12px;
-            border: 1px solid rgba(255, 215, 0, .38);
-            border-radius: 12px;
-            background: linear-gradient(135deg, rgba(255, 215, 0, .09), rgba(255, 215, 0, .025));
-            color: #ffe98a;
-            font-size: 12.5px;
-            line-height: 1.55;
-            box-shadow: inset 0 1px 0 rgba(255,255,255,.05), 0 10px 24px rgba(0,0,0,.22);
-        }
-
-        /* Thẻ bao từng khu vực chính giúp giao diện có bố cục rõ và cân đối */
-        .app-header {
-            margin-bottom: 18px;
-            padding: 20px 22px 18px;
-            border: 1px solid rgba(0, 240, 255, .22);
-            border-radius: 18px;
-            background:
-                linear-gradient(135deg, rgba(255, 0, 127, .11), transparent 42%),
-                linear-gradient(180deg, rgba(0, 240, 255, .07), rgba(255,255,255,.015)),
-                rgba(4, 6, 16, .88);
-            box-shadow: 0 18px 42px rgba(0,0,0,.34), inset 0 1px 0 rgba(255,255,255,.06);
-            text-align: center;
-        }
-        .app-header .eyebrow {
-            margin: 0 0 6px;
-            color: #54edff;
-            font-size: 11px;
-            font-weight: 800;
-            letter-spacing: 3px;
-            text-transform: uppercase;
-        }
-        .app-header h1 {
-            margin: 0;
-            color: #ffffff;
-            font-size: clamp(24px, 4vw, 38px);
-            line-height: 1.12;
-            letter-spacing: 2px;
-            text-transform: uppercase;
-            text-shadow: 0 0 18px rgba(255, 0, 127, .42), 0 2px 3px #000;
-        }
-        .app-header p:last-child {
-            margin: 8px auto 0;
-            max-width: 660px;
-            color: rgba(220, 250, 255, .78);
-            font-size: 13px;
-            line-height: 1.55;
-        }
-        .showcase-panel {
-            margin-bottom: 18px;
-            padding: 16px;
-            border-radius: 18px;
-            background: linear-gradient(180deg, rgba(255,255,255,.035), rgba(255,255,255,.012)), rgba(3, 4, 12, .9);
-            box-shadow: 0 18px 42px rgba(0,0,0,.34), inset 0 1px 0 rgba(255,255,255,.055);
-        }
-        .showcase-panel h3 {
-            padding-bottom: 9px;
-            border-bottom: 1px solid rgba(255,255,255,.09);
-        }
-        .lock-panel { border: 1px solid rgba(231, 176, 106, .48); }
-        .lock-panel h3 { color: #ffca7a; text-shadow: 0 0 10px rgba(255, 176, 82, .34); }
-        .data-panel { border: 1px solid rgba(230, 170, 107, .5); }
-        .data-panel h3 { color: #ffb066; text-shadow: 0 0 10px rgba(255, 145, 64, .34); }
-        .output-panel { border: 1px solid rgba(0, 207, 224, .42); }
-        .output-panel h3 { color: #54edff; text-shadow: 0 0 10px rgba(0, 240, 255, .35); }
-        @media (max-width: 620px) {
-            .container { width: min(100% - 14px, 1040px); margin-top: 14px; }
-            .app-header { padding: 16px 12px 14px; }
-            .showcase-panel { padding: 12px 9px; border-radius: 14px; }
-            h3 { font-size: 13px; }
-            .current-code-line { border-radius: 12px; }
-        }
-
-        /* --- CỔNG MẬT KHẨU MỞ KHUNG THAY ĐỔI --- */
-        [hidden] { display: none !important; }
-        .password-gate {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 12px;
-            padding: 12px;
-            margin-bottom: 10px;
-            border: 1px solid rgba(255, 215, 0, .65);
-            border-radius: 10px;
-            background:
-                linear-gradient(135deg, rgba(255, 215, 0, .10), rgba(255, 0, 127, .06) 55%, rgba(0, 240, 255, .06)),
-                #07050a;
-            box-shadow: 0 0 16px rgba(255, 215, 0, .16), inset 0 0 20px rgba(255, 215, 0, .04);
-        }
-        .password-gate strong {
-            display: block;
-            color: #ffffff;
-            letter-spacing: 1px;
-            text-transform: uppercase;
-            text-shadow: 0 0 7px rgba(255,255,255,.55);
-            margin-bottom: 3px;
-        }
-        .password-gate span { display: block; font-size: 12px; line-height: 1.5; color: rgba(230,250,255,.88); }
-        .password-gate .btn { flex: 0 0 auto; }
-        .password-box {
-            padding: 11px;
-            margin-bottom: 12px;
-            border: 1px solid rgba(255, 0, 127, .55);
-            border-radius: 10px;
-            background: linear-gradient(180deg, rgba(255,0,127,.07), rgba(0,240,255,.04)), #04030a;
-            box-shadow: 0 0 16px rgba(255, 0, 127, .16), inset 0 0 20px rgba(255,0,127,.04);
-        }
-        .password-box label {
-            display: block;
-            margin-bottom: 7px;
-            color: #ffffff;
-            font-size: 12px;
-            font-weight: bold;
-            letter-spacing: 1px;
-            text-transform: uppercase;
-        }
-        .password-row { display: flex; flex-wrap: wrap; gap: 6px; align-items: stretch; }
-        .password-row .cyber-input { flex: 1 1 200px; width: auto; }
-        .password-footer {
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: space-between;
-            align-items: center;
-            gap: 6px 12px;
-            margin-top: 8px;
-        }
-        .password-hint {
-            font-size: 11px;
-            line-height: 1.45;
-            color: rgba(200, 242, 255, .76);
-        }
-        .btn-link-reset {
-            background: none;
-            border: none;
-            padding: 2px 0;
-            color: #ff8fb1;
-            font-family: inherit;
-            font-size: 11px;
-            font-weight: 700;
-            text-decoration: underline;
-            cursor: pointer;
-            text-align: left;
-        }
-        .btn-link-reset:hover { color: #ffc2d4; }
-        .btn-link-reset.confirming {
-            color: #ffd166;
-            text-shadow: 0 0 6px rgba(255, 136, 0, .55);
-        }
-        .change-password-box {
-            margin-top: 10px;
-            padding: 10px 12px;
-            border: 1px solid rgba(255, 215, 0, .44);
-            border-radius: 9px;
-            background: rgba(22, 16, 4, .58);
-        }
-        .change-password-box label {
-            display: block;
-            margin-bottom: 7px;
-            font-size: 11.5px;
-            font-weight: 800;
-            letter-spacing: .7px;
-            text-transform: uppercase;
-            color: #ffe45c;
-        }
-        .password-message { min-height: 19px; margin: 8px 0 0; font-size: 12px; font-weight: bold; line-height: 1.5; }
-        .password-message.success { color: #00ff64; text-shadow: 0 0 6px rgba(0,255,100,.5); }
-        .password-message.warning { color: #ffd166; text-shadow: 0 0 6px rgba(255,209,102,.45); }
-        .password-message.error { color: #ff5577; text-shadow: 0 0 6px rgba(255,0,90,.5); }
-        .password-box.shake { animation: passwordShake .35s ease; }
-        @keyframes passwordShake {
-            0%, 100% { transform: translateX(0); }
-            20% { transform: translateX(-7px); }
-            40% { transform: translateX(7px); }
-            60% { transform: translateX(-5px); }
-            80% { transform: translateX(5px); }
-        }
-        @media (max-width: 620px) {
-            .password-gate { align-items: stretch; flex-direction: column; }
-            .password-gate .btn, .btn-encrypt { width: 100%; }
-        }
-
-        /* --- KHU VỰC LƯỚI ---
-           Bảng lưới ôm vừa các nút và nằm giữa thẻ, tránh tình trạng nút nhỏ
-           nhưng cột quá rộng làm giao diện bị thưa và trống hai bên. */
-        .grid-container {
-            display: grid;
-            justify-content: center;
-            width: fit-content;
-            max-width: 100%;
-            margin: 0 auto;
-            padding: 14px;
-            position: relative;
-            box-sizing: border-box;
-            border-radius: 16px;
-            background:
-                linear-gradient(rgba(255,255,255,.024) 1px, transparent 1px),
-                linear-gradient(90deg, rgba(255,255,255,.024) 1px, transparent 1px),
-                rgba(0, 0, 0, .28);
-            background-size: 24px 24px;
-            box-shadow: inset 0 1px 0 rgba(255,255,255,.045), inset 0 0 26px rgba(0,0,0,.34);
-        }
-        /* Hai lưới dùng chung 6 cột, cùng bề rộng cột và cùng khoảng cách
-           để các nút phía trên/dưới thẳng hàng, không cái dài cái ngắn. */
-        .decoy-grid {
-            grid-template-columns: repeat(6, 145px); /* 26 ô chữ cái A-Z */
-            gap: 12px 14px;
-            border: 1px solid rgba(231, 176, 106, .42);
-        }
-        .main-grid {
-            grid-template-columns: repeat(6, 145px);
-            gap: 12px 14px;
-            border: 1px solid rgba(230, 170, 107, .42);
-            transition: all 0.4s ease;
-        }
-        @media (max-width: 1020px) {
-            .decoy-grid, .main-grid {
-                width: 100%;
-                grid-template-columns: repeat(6, minmax(0, 1fr));
+        </style>
+        <style>
+            /* Nền tối toàn trang; giữ lại các quầng sáng hồng, tím và xanh */
+            html:root, body {
+              color-scheme: dark;
+              background: #100d20;
+              color: #f7f3ff;
             }
-        }
-        /* Máy tính bảng: 4 cột cho cả hai lưới để nút không bị bóp quá hẹp */
-        @media (max-width: 820px) {
-            .decoy-grid, .main-grid {
-                grid-template-columns: repeat(4, minmax(0, 1fr));
-                gap: 11px 10px;
+            .background { background-color: #100d20; }
+            .blob { opacity: .30; }
+            
+            /* Khung người dùng và các thẻ ứng dụng */
+            .glass, .user-card, .app-card {
+              background: rgba(38, 32, 57, .94);
+              color: #f7f3ff;
             }
-        }
-        /* Điện thoại dọc: 3 cột; màn hình rất nhỏ: 2 cột để đọc rõ nội dung */
-        @media (max-width: 620px) {
-            .grid-container { width: 100%; padding: 10px 7px; border-radius: 13px; }
-            .decoy-grid, .main-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px 8px; }
-        }
-        @media (max-width: 380px) {
-            .decoy-grid, .main-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 8px; }
-        }
-        /* Ô lưới = nút 3D nhỏ gọn với nền tối, ít chói hơn để chữ và
-           biểu tượng bên trong nổi rõ; vẫn giữ cạnh dưới dày và hào quang nhẹ. */
-        .grid-item {
-            --tile-edge: #021d2a;
-            --tile-glow: rgba(0, 195, 225, .22);
-            width: 100%;
-            max-width: 145px;
-            height: 40px;
-            justify-self: center;
-            align-self: center;
-            background: linear-gradient(180deg, #175d75 0%, #0c3e5a 52%, #051b2e 100%);
-            position: relative;
-            overflow: hidden;
-            isolation: isolate;
-            border: 1px solid #63d7e8;
-            border-bottom: 3px solid var(--tile-edge);
-            border-radius: 11px;
-            box-shadow:
-                inset 0 1px 1px rgba(255,255,255,.3),
-                inset 0 -9px 12px rgba(0,0,0,.46),
-                inset 1px 0 0 rgba(255,255,255,.07),
-                inset -1px 0 0 rgba(0,0,0,.3),
-                0 3px 0 var(--tile-edge),
-                0 6px 12px rgba(0,0,0,.46),
-                0 0 10px var(--tile-glow);
-            touch-action: none;
-            box-sizing: border-box;
-            display: flex;
-            flex-direction: row;
-            justify-content: flex-start;
-            align-items: center;
-            gap: 8px;
-            padding: 3px 8px;
-            cursor: grab;
-            -webkit-tap-highlight-color: transparent;
-            transition: transform .22s cubic-bezier(.2,.9,.25,1.25), border-color .18s, box-shadow .18s, filter .18s;
-        }
-        .grid-item::before {
-            content: "";
-            position: absolute;
-            z-index: 0;
-            left: 3px;
-            right: 3px;
-            top: 2px;
-            height: 36%;
-            border-radius: 8px 8px 50% 50%;
-            background: linear-gradient(180deg, rgba(255,255,255,.12), rgba(255,255,255,.006));
-            pointer-events: none;
-        }
-        .grid-item:active { cursor: grabbing; }
-        @media (hover: hover) {
-            .grid-item:not(.dragging):hover {
-                transform: translateY(-1px);
-                filter: brightness(1.11) saturate(1.07);
-                box-shadow:
-                    inset 0 1px 1px rgba(255,255,255,.34),
-                    inset 0 -9px 12px rgba(0,0,0,.46),
-                    0 4px 0 var(--tile-edge),
-                    0 8px 15px rgba(0,0,0,.5),
-                    0 0 14px var(--tile-glow);
+            #home h2, #vaultTitle, .user-card strong, .face strong {
+              color: #ffffff;
             }
-        }
-        /* Lưới khóa phía trên: vàng đồng/nâu sáng — cùng họ màu ấm với
-           đỏ nâu ở lưới dưới nhưng sáng và ngả vàng hơn để phân biệt */
-        .decoy-grid .grid-item {
-            --tile-edge: #2d1c07;
-            --tile-glow: rgba(255, 176, 82, .27);
-            width: 100%;
-            max-width: 145px;
-            border-color: #e7b06a;
-            background: linear-gradient(180deg, #b57f36 0%, #80561f 52%, #382306 100%);
-        }
-        /* Lưới dữ liệu phía dưới: cùng kích thước nút với lưới khóa,
-           nền đỏ nâu trầm và chữ trắng/vàng đậm nổi trên nền */
-        .main-grid .grid-item {
-            --tile-edge: #251005;
-            --tile-glow: rgba(255, 145, 64, .25);
-            width: 100%;
-            max-width: 145px;
-            border-color: #d99a5e;
-            background: linear-gradient(180deg, #a65c34 0%, #78371f 52%, #35160b 100%);
-        }
-        .main-grid .grid-item::before {
-            background: linear-gradient(180deg, rgba(255,255,255,.09), rgba(255,255,255,.005));
-        }
-        @media (max-width: 1020px) {
-            .decoy-grid .grid-item, .main-grid .grid-item { width: min(100%, 145px); }
-        }
-        @media (max-width: 620px) {
-            .decoy-grid .grid-item, .main-grid .grid-item { width: 100%; max-width: none; }
-        }
-        .grid-item.matched {
-            --tile-edge: #03351e;
-            --tile-glow: rgba(0, 230, 118, .34);
-            border-color: #54e59a !important;
-            background: linear-gradient(180deg, #23865a 0%, #0d6842 42%, #07472f 76%, #02170d 100%) !important;
-            box-shadow:
-                inset 0 1px 1px rgba(255,255,255,.4),
-                inset 0 -8px 11px rgba(0,0,0,.48),
-                0 3px 0 var(--tile-edge),
-                0 5px 10px rgba(0,0,0,.52),
-                0 0 9px var(--tile-glow),
-                0 0 18px rgba(0,230,118,.22) !important;
-        }
-        .cell-id {
-            position: relative;
-            z-index: 1;
-            flex: 0 0 auto;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            min-width: 30px;
-            height: 24px;
-            padding: 2px 6px;
-            border: 1px solid rgba(255, 228, 92, .28);
-            border-radius: 999px;
-            background: rgba(0, 0, 0, .26);
-            box-shadow: inset 0 1px 0 rgba(255,255,255,.08);
-            font-size: 12px;
-            font-weight: 900;
-            letter-spacing: 0.8px;
-            line-height: 1.1;
-            margin-bottom: 0;
-            pointer-events: none;
-            color: #ffe45c;
-            text-shadow:
-                0 1px 2px #000,
-                0 0 3px rgba(0,0,0,.95),
-                0 0 7px rgba(255, 213, 0, .62);
-        }
-        .grid-item textarea {
-            position: relative;
-            z-index: 1;
-            flex: 1 1 0;
-            width: auto;
-            min-width: 0;
-            height: 24px;
-            background: transparent;
-            border: none;
-            border-left: 1px solid rgba(255,255,255,.16);
-            color: #ffffff;
-            text-shadow:
-                0 1px 2px #000,
-                0 0 4px rgba(0,0,0,.92),
-                0 0 6px rgba(255,255,255,.34);
-            padding: 0 2px 0 8px;
-            box-sizing: border-box;
-            resize: none;
-            font-size: 14px;
-            font-weight: 900;
-            letter-spacing: .2px;
-            text-align: center;
-            font-family: inherit;
-            pointer-events: none;
-            overflow: hidden;
-            line-height: 24px;
-        }
-        .grid-item textarea.long-text { font-size: 11px; }
-        .grid-item textarea.very-long-text { font-size: 9px; }
-        /* Lưới khóa: chữ cái và icon to hơn để nhìn rõ từng ô */
-        .decoy-grid .cell-id { font-size: 13px; }
-        .decoy-grid .grid-item textarea { font-size: 18px; line-height: 24px; }
+            header p, .small, .empty { color: #d4cbe3; }
+            .add-card { background: #17312e; color: #ecfff8; }
+            
+            /* Khung ID/ZID, MK Login và MK Ví */
+            #appGrid .app-info {
+              background: #171323;
+              color: #f5efff;
+              border: 1px solid #625372;
+              border-radius: 12px;
+              padding: 6px 11px;
+            }
+            #appGrid .app-info .line { padding: 6px 0; margin: 0; }
+            #appGrid .app-info .line + .line { border-top: 1px solid #40354e; }
+            #appGrid .app-info .line > span { color: #f5efff; }
+            #appGrid .app-info .line b { color: #ffe19a; }
+            #appGrid .app-info .chip { background: #315eb5; color: #fff; }
+            #appGrid .app-info .eye { background: #7845a9; color: #fff; }
+            
+            /* Ô nhập cũng dùng nền tối, kể cả khi sửa mật khẩu Pi */
+            dialog { background: #241d35; color: #f7f3ff; }
+            dialog input, dialog textarea, #editor .field input {
+              background: #151120;
+              color: #ffffff;
+              border: 1px solid #79668b;
+              caret-color: #ffe19a;
+            }
+            dialog input::placeholder, #editor .field input::placeholder {
+              color: #bdb1cc;
+              opacity: 1;
+            }
+        </style>
 
-        /* Trên máy tính bảng/điện thoại, nhãn trái thu gọn hơn một chút
-           nhưng vẫn tách rõ khỏi nội dung chính và đủ cao để chạm kéo */
-        @media (max-width: 820px) {
-            .grid-item { height: 42px; gap: 7px; padding: 3px 7px; }
-            .cell-id { min-width: 27px; height: 23px; font-size: 11.5px; }
-            .decoy-grid .cell-id { font-size: 12px; }
-            .grid-item textarea { height: 23px; line-height: 23px; font-size: 13px; padding-left: 7px; }
-            .decoy-grid .grid-item textarea { font-size: 17px; line-height: 23px; }
-        }
-        @media (max-width: 620px) {
-            .grid-item { height: 42px; gap: 6px; padding: 3px 6px; }
-            .cell-id { min-width: 25px; height: 22px; padding: 1px 5px; font-size: 11px; letter-spacing: .45px; }
-            .decoy-grid .cell-id { font-size: 11.5px; }
-            .grid-item textarea { height: 22px; line-height: 22px; font-size: 12.5px; padding-left: 6px; }
-            .grid-item textarea.long-text { font-size: 10.5px; }
-            .grid-item textarea.very-long-text { font-size: 9px; }
-            .decoy-grid .grid-item textarea { font-size: 16px; line-height: 22px; }
-        }
-        @media (max-width: 380px) {
-            .grid-item { height: 44px; }
-            .cell-id { min-width: 28px; }
-        }
-        .grid-item.dragging {
-            position: fixed !important;
-            z-index: 9999 !important;
-            opacity: 0.97;
-            transform: scale(1.09) rotate(-1deg) !important;
-            border: 1px solid #ffffff !important;
-            border-bottom: 4px solid var(--tile-edge) !important;
-            filter: brightness(1.16) saturate(1.1);
-            box-shadow:
-                inset 0 1px 1px rgba(255,255,255,.5),
-                inset 0 -9px 12px rgba(0,0,0,.5),
-                0 8px 0 var(--tile-edge),
-                0 17px 25px rgba(0,0,0,.62),
-                0 0 12px rgba(255,255,255,.72),
-                0 0 24px var(--tile-glow) !important;
-            transition: none !important;
-            cursor: grabbing !important;
-        }
-        .drag-placeholder {
-            --tile-edge: transparent;
-            opacity: .2;
-            border: 1px dashed rgba(255,255,255,.75) !important;
-            background: rgba(255,255,255,.03) !important;
-            box-shadow: inset 0 0 10px rgba(255,255,255,.08) !important;
-        }
-        /* Khi ô đang kéo tiến vào GIỮA hai ô: ô bên trái khe dạt trái,
-           ô bên phải khe dạt phải, mở ra khoảng trống để thả vào */
-        .grid-item.part-left {
-            transform: translateX(-15px) translateY(-1px) scale(.93) !important;
-            border-color: #ffd700 !important;
-            filter: brightness(1.18);
-            box-shadow:
-                inset 0 1px 1px rgba(255,255,255,.62),
-                inset 0 -8px 11px rgba(0,0,0,.42),
-                0 3px 0 var(--tile-edge),
-                0 6px 11px rgba(0,0,0,.5),
-                0 0 13px rgba(255,215,0,.72) !important;
-        }
-        .grid-item.part-right {
-            transform: translateX(15px) translateY(-1px) scale(.93) !important;
-            border-color: #ffd700 !important;
-            filter: brightness(1.18);
-            box-shadow:
-                inset 0 1px 1px rgba(255,255,255,.62),
-                inset 0 -8px 11px rgba(0,0,0,.42),
-                0 3px 0 var(--tile-edge),
-                0 6px 11px rgba(0,0,0,.5),
-                0 0 13px rgba(255,215,0,.72) !important;
-        }
-        @media (max-width: 560px) {
-            .grid-item.part-left { transform: translateX(-10px) translateY(-1px) scale(.93) !important; }
-            .grid-item.part-right { transform: translateX(10px) translateY(-1px) scale(.93) !important; }
-        }
+        <style>
+            /* Khung ID và mật khẩu: nền sáng, không bị ảnh hưởng bởi nền phía sau */
+            #appGrid .app-info {
+              background: #faf6ff;
+              color: #30203e;
+              border: 1px solid #d9c6ed;
+              border-radius: 12px;
+              padding: 6px 12px;
+            }
+            
+            /* Tách rõ từng dòng: ID/ZID, MK Login, MK Ví */
+            #appGrid .app-info .line {
+              margin: 0;
+              padding: 7px 0;
+            }
+            #appGrid .app-info .line + .line {
+              border-top: 1px solid #e4d8ef;
+            }
+            #appGrid .app-info .line > span {
+              color: #35223f;
+              font-weight: 600;
+            }
+            #appGrid .app-info .line b {
+              color: #57178a;
+              font-weight: 750;
+            }
+            
+            /* Nút Chép và Hiện mật khẩu nổi rõ trên nền sáng */
+            #appGrid .app-info .chip {
+              background: #244eaa;
+              color: #fff;
+            }
+            #appGrid .app-info .chip.eye {
+              background: #702598;
+              color: #fff;
+            }
+            
+            /* Khi bấm Sửa: cả tên ô và mật khẩu đang nhập đều dễ đọc */
+            #editor .field input {
+              background: #fcf9ff;
+              color: #30203e;
+              border: 1px solid #aa8fbe;
+              caret-color: #57178a;
+            }
+            #editor .field input::placeholder {
+              color: #6b5c75;
+              opacity: 1;
+            }
+        </style>
 
-        /* --- OUTPUT AREA --- */
-        .output-container { position: relative; width: 100%; transition: all 0.4s ease; }
-        .output-box {
-            width: 100%;
-            min-height: 200px;
-            height: 200px;
-            max-height: 200px;
-            background:
-                linear-gradient(180deg, rgba(0, 240, 255, .045), rgba(255,255,255,.008)),
-                #02050a;
-            border: 1px solid rgba(0, 207, 224, .62);
-            color: #54edff;
-            text-shadow: 0 1px 2px #000, 0 0 5px rgba(0, 240, 255, 0.42);
-            padding: 12px;
-            padding-top: 42px;
-            box-sizing: border-box;
-            font-family: Consolas, "Courier New", monospace;
-            font-size: 13.5px;
-            font-weight: 800;
-            resize: none;
-            border-radius: 13px;
-            box-shadow: inset 0 1px 0 rgba(255,255,255,.045), inset 0 0 24px rgba(0, 240, 255, .045), 0 12px 26px rgba(0,0,0,.26);
-            letter-spacing: 0.25px;
-            line-height: 1.55;
-            overflow-y: auto;
-            scrollbar-gutter: stable;
-            -webkit-user-select: text;
-            user-select: text;
-        }
-        .btn-copy {
-            position: absolute;
-            top: 8px;
-            right: 8px;
-            z-index: 20;
-            min-height: 28px;
-            padding: 4px 9px;
-        }
-        .btn-copy.copied {
-            --btn-edge: #064e2b;
-            --btn-glow: rgba(0, 255, 120, .38);
-            background: linear-gradient(180deg, #7dffb6 0%, #00c853 45%, #007a4d 82%, #063d24 100%);
-            border-color: #69ffb4;
-        }
-    </style>
-</head>
-<body>
+        **Dấu `—` trong ảnh nghĩa là ô chưa có dữ liệu.** Sau khi nhập và lưu, mật khẩu vẫn hiện `••••••••` để bảo mật; bấm **👁️** mới hiện chữ thật.
+    </head>
 
-<div class="container">
-    <header class="app-header">
-        <p class="eyebrow">Matrix Encryption Console</p>
-        <h1>Cyber Matrix Crypto Pro</h1>
-        <p>Sắp xếp lưới khóa theo đúng dãy chữ cái để khôi phục cụm dữ liệu về thứ tự gốc.</p>
-    </header>
-
-    <!-- CỔNG MẬT KHẨU: mỗi người tự tạo mật khẩu riêng trên trình duyệt của mình -->
-    <div class="password-gate" id="passwordGate">
-        <div>
-            <strong id="passwordGateTitle">🔑 Chưa đặt mật khẩu riêng</strong>
-            <span id="passwordGateText">Lần đầu sử dụng trên trình duyệt này — bấm nút bên phải để tự tạo mật khẩu riêng của bạn và mở khung thiết lập.</span>
-        </div>
-        <button type="button" id="btnPasswordGate" class="btn btn-gold">🔑 Tạo mật khẩu</button>
-    </div>
-
-    <div class="password-box" id="passwordBox" hidden>
-        <div id="passwordSetupView" hidden>
-            <label for="newPasswordInput">Tạo mật khẩu riêng (chỉ lưu trên trình duyệt này)</label>
-            <div class="password-row">
-                <input id="newPasswordInput" class="cyber-input" type="password" autocomplete="new-password" placeholder="Nhập mật khẩu mới...">
-                <input id="confirmPasswordInput" class="cyber-input" type="password" autocomplete="new-password" placeholder="Nhập lại mật khẩu...">
-                <button type="button" id="btnToggleSetupPassword" class="btn btn-ghost" aria-label="Hiện hoặc ẩn mật khẩu">👁 Hiện</button>
-                <button type="button" id="btnCreatePassword" class="btn btn-primary">✅ Lưu &amp; mở khóa</button>
-                <button type="button" id="btnCancelSetupPassword" class="btn btn-ghost">Hủy</button>
-            </div>
-            <div class="password-footer">
-                <span class="password-hint">Mỗi người tự đặt mật khẩu riêng trên trình duyệt của mình (lưu dạng băm SHA-256). Người khác mở cùng link không thấy mật khẩu hay dữ liệu của bạn.</span>
-            </div>
+    <body>
+        <div class="background" aria-hidden="true">
+            <i class="blob b1"></i><i class="blob b2"></i><i class="blob b3"></i>
         </div>
 
-        <div id="passwordUnlockView" hidden>
-            <label for="settingsPasswordInput">Nhập mật khẩu riêng để mở khung thay đổi</label>
-            <div class="password-row">
-                <input id="settingsPasswordInput" class="cyber-input" type="password" autocomplete="current-password" placeholder="Nhập mật khẩu của bạn...">
-                <button type="button" id="btnTogglePassword" class="btn btn-ghost" aria-label="Hiện hoặc ẩn mật khẩu">👁 Hiện</button>
-                <button type="button" id="btnUnlockSettings" class="btn btn-primary">🔓 Mở khóa</button>
-                <button type="button" id="btnCancelPassword" class="btn btn-ghost">Hủy</button>
-            </div>
-            <div class="password-footer">
-                <span class="password-hint">Mật khẩu được lưu riêng trên trình duyệt này.</span>
-                <button type="button" id="btnForgotPassword" class="btn-link-reset">Quên mật khẩu? Đặt lại</button>
-            </div>
-        </div>
+        <main>
+            <header>
+                <h1>🔐 <span class="rainbow">VAULT MÀU MÈ</span></h1>
+                <p>Bản A · Kho ứng dụng cá nhân</p>
+            </header>
 
-        <p id="passwordMessage" class="password-message"></p>
-    </div>
-
-    <!-- THIẾT LẬP CỤM TỪ + MÃ KHÓA (mặc định ẩn sau mật khẩu) -->
-    <section class="panel" id="settingsPanel" aria-label="Thiết lập cụm từ và mã khóa" hidden>
-        <h3>
-            <span>0. Phrase &amp; Lock Setup</span>
-            <span class="status-badge status-unlocked">TÙY CHỈNH</span>
-        </h3>
-
-        <div class="settings-grid">
-            <div class="field" id="phraseField">
-                <div class="field-header">
-                    <label for="phraseInput">Cụm từ bất kỳ</label>
-                    <button type="button" class="btn-mini-expand" data-expand="phraseField" data-textarea="phraseInput" title="Mở rộng hoặc thu gọn chiều ngang ô nhập">⤢ Mở rộng</button>
+            <section id="home" class="glass">
+                <div class="bar">
+                    <h2>👥 Danh sách người dùng</h2>
+                    <div class="row">
+                        <button id="newUser" class="btn pink">＋ Thêm người dùng</button>
+                        <button id="restoreBtn" class="btn gray">⬆ Khôi phục .txt</button>
+                    </div>
                 </div>
-                <div class="resizable-wrap">
-                    <textarea id="phraseInput" class="cyber-textarea" rows="3" spellcheck="false">board whiskey awkward work pudding chimney coin broken old safe nation victory link safe lounge victory aspect legal pear recall rate arrow dust reason gloom custom yellow</textarea>
-                    <div class="resize-grip" data-target="phraseInput" role="separator" aria-orientation="horizontal" aria-label="Kéo để thay đổi chiều cao ô nhập cụm từ" title="Kéo lên/xuống để chỉnh độ cao ô nhập"></div>
+                <div id="userList" class="grid"></div>
+                <p id="deviceNote" class="small"></p>
+                <noscript>Trang cần JavaScript để mở và mã hóa Vault.</noscript>
+            </section>
+
+            <section id="vault" hidden>
+                <div id="vaultHead" class="glass">
+                    <div class="bar">
+                        <h2 id="vaultTitle"></h2>
+                        <div class="row">
+                            <button id="lockBtn" class="btn gray">🔒 Khóa</button>
+                            <button id="exportBtn" class="btn green">⬇ Xuất .txt</button>
+                            <button id="deleteUser" class="btn red">Xóa người dùng</button>
+                        </div>
+                    </div>
+                    <p id="vaultHint" class="small"></p>
                 </div>
-                <div class="field-row">
-                    <label>Cách tách:
-                        <select id="splitMode" class="cyber-select">
-                            <option value="words" selected>Theo từ (dấu cách)</option>
-                            <option value="chars">Theo từng ký tự</option>
-                        </select>
+                <div id="appGrid" class="grid"></div>
+            </section>
+        </main>
+
+        <dialog id="auth" aria-labelledby="authTitle">
+            <form id="authForm">
+                <h3 id="authTitle"></h3>
+                <label id="nameWrap">Tên người dùng
+                    <input id="username" maxlength="80" autocomplete="username">
+                </label>
+                <label>Mật khẩu Vault
+                    <input id="master" type="password" required autocomplete="current-password">
+                </label>
+                <label id="repeatWrap">Nhập lại mật khẩu
+                    <input id="repeat" type="password" autocomplete="new-password">
+                </label>
+                <p class="msg" role="status"></p>
+                <div class="row">
+                    <button type="button" class="btn gray" data-close>Hủy</button>
+                    <button id="authGo" type="submit" class="btn pink">Tiếp tục</button>
+                </div>
+            </form>
+        </dialog>
+
+        <dialog id="editor" aria-labelledby="editTitle">
+            <form id="editForm" autocomplete="off">
+                <h3 id="editTitle"></h3>
+                <label>Tên ứng dụng <input id="appName" maxlength="80" required></label>
+                <div class="row">
+                    <span>Biểu tượng:</span>
+                    <button type="button" id="iconBtn" class="btn gray" aria-label="Chọn emoji" aria-haspopup="dialog">✨</button>
+                    <button type="button" id="randomColors" class="btn gray">🎲 Đổi màu</button>
+                </div>
+                <div class="colors">
+                    <label>Màu 1 <input type="color" id="color1"></label>
+                    <label>Màu 2 <input type="color" id="color2"></label>
+                </div>
+                <label>ID / ZID
+                    <input id="appZid" placeholder="Nhập ID hoặc ZID" spellcheck="false" autocapitalize="none">
+                </label>
+                <div class="bar">
+                    <strong>🔑 Các ô mật khẩu</strong>
+                    <button type="button" id="addField" class="btn gray">＋ Thêm ô</button>
+                </div>
+                <div id="fields"></div>
+                <p id="piNote" class="small" hidden>
+                    “MK Ví” là ô mật khẩu tùy chọn. Không nhập cụm 24 từ khôi phục ví hoặc khóa riêng.
+                </p>
+                <p class="msg" role="status"></p>
+                <div class="row">
+                    <button type="button" class="btn gray" data-close>Hủy</button>
+                    <button type="button" id="deleteApp" class="btn red">Xóa app</button>
+                    <button type="submit" id="saveApp" class="btn pink">Lưu & mã hóa</button>
+                </div>
+            </form>
+        </dialog>
+
+        <dialog id="picker" aria-labelledby="pickerTitle">
+            <div class="bar">
+                <h3 id="pickerTitle">Chọn emoji</h3>
+                <button type="button" class="btn gray" data-close>Đóng</button>
+            </div>
+            <div id="emojiGrid" role="group" aria-label="Bảng emoji"></div>
+            <label>Hoặc nhập một emoji / ký hiệu riêng
+                <input id="extraIcon" maxlength="40" placeholder="Ví dụ: 🪐 hoặc π">
+            </label>
+            <button type="button" id="useIcon" class="btn pink">Dùng biểu tượng này</button>
+            <p class="msg" role="status"></p>
+        </dialog>
+
+        <dialog id="backup" aria-labelledby="backupTitle">
+            <form id="backupForm">
+                <h3 id="backupTitle"></h3>
+                <p id="backupHint" class="small"></p>
+                <div id="backupInputs">
+                    <label id="filenameWrap">Tên file muốn xuất
+                        <input id="filename" maxlength="80" placeholder="Ví dụ: kho-ca-nhan" autocomplete="off">
                     </label>
-                    <span id="tokenCount" class="token-count"></span>
+                    <label id="fileWrap">Chọn file .txt đã mã hóa
+                        <input id="backupFile" type="file" accept=".txt,text/plain">
+                    </label>
+                    <label>Mật khẩu đăng nhập Vault
+                        <input id="backupPw" type="password" required autocomplete="current-password">
+                    </label>
+                    <label class="check" id="keepWrap">
+                        <input type="checkbox" id="keep" checked> Lưu một bản sao trên trình duyệt này
+                    </label>
                 </div>
-                <div class="button-row">
-                    <button type="button" id="btnApplyPhrase" class="btn btn-primary">⚡ Nạp &amp; xáo trộn</button>
-                    <button type="button" id="btnSamplePhrase" class="btn btn-ghost">↺ Dùng cụm mẫu</button>
+                <p class="msg" role="status"></p>
+                <div class="row">
+                    <button type="button" class="btn gray" data-close>Đóng</button>
+                    <button type="submit" id="backupGo" class="btn pink">Tiếp tục</button>
                 </div>
+                <section id="result" hidden>
+                    <strong>📄 File đã mã hóa</strong>
+                    <p id="fileInfo" class="small"></p>
+                    <label for="cipher">Nội dung file .txt:</label>
+                    <textarea id="cipher" readonly spellcheck="false" wrap="soft"></textarea>
+                    <a id="download" class="btn green">⬇ Tải xuống</a>
+                </section>
+            </form>
+        </dialog>
+
+        <dialog id="notice" aria-labelledby="noticeTitle">
+            <h3 id="noticeTitle"></h3>
+            <p id="noticeText"></p>
+            <div class="row">
+                <a id="official" class="btn pink" href="https://hatbui10.github.io/xephinh/" target="_blank" rel="noopener noreferrer" hidden>Mở đúng trang khôi phục</a>
+                <button type="button" class="btn gray" data-close>Đóng</button>
             </div>
-
-            <div class="field" id="codeField">
-                <div class="field-header">
-                    <label for="codeInput">Mã khóa bất kỳ (ít nhất 8 chữ cái A–Z)</label>
-                    <button type="button" class="btn-mini-expand" data-expand="codeField" data-textarea="codeInput" title="Mở rộng hoặc thu gọn chiều ngang ô nhập chữ cái">⤢ Mở rộng</button>
-                </div>
-                <div class="resizable-wrap">
-                    <textarea id="codeInput" class="cyber-textarea code-textarea" rows="2" inputmode="text" autocomplete="off" spellcheck="false" placeholder="Nhập mã khóa mới (ít nhất 8 chữ cái A–Z)... để trống nếu giữ mã đang dùng"></textarea>
-                    <div class="resize-grip" data-target="codeInput" role="separator" aria-orientation="horizontal" aria-label="Kéo để thay đổi chiều cao ô nhập chữ cái" title="Kéo lên/xuống để chỉnh độ cao ô nhập chữ cái"></div>
-                </div>
-                <div id="codePreview" class="code-preview"></div>
-                <p id="codeMessage" class="code-message"></p>
-                <p class="help-text">Yêu cầu tối thiểu <b>8 chữ cái A–Z không trùng nhau</b>, ngăn cách bằng dấu <b>-</b>, dấu cách, dấu phẩy, xuống dòng, hoặc viết liền (mã số cũ <b>01–26</b> tự đổi thành <b>A–Z</b>). Hệ thống <b>chỉ hiển thị chữ đầu và chữ cuối</b> để gợi ý nếu quên, không hiển thị số lượng ký tự. Có thể <b>kéo thanh phía dưới</b> (hoặc góc ô) để tăng/giảm độ cao, nhấn <b>Enter</b> để áp dụng, <b>Shift+Enter</b> để xuống dòng.</p>
-                <div class="button-row">
-                    <button type="button" id="btnApplyCode" class="btn btn-gold">🔐 Áp dụng mã</button>
-                    <button type="button" id="btnRandomCode" class="btn btn-cyan">🎲 Mã ngẫu nhiên</button>
-                    <button type="button" id="btnShuffleLock" class="btn btn-primary">🔀 Xáo trộn lưới khóa</button>
-                </div>
-            </div>
-        </div>
-
-        <div class="encrypt-action-row">
-            <button type="button" id="btnEncryptAndSave" class="btn btn-primary btn-encrypt">🔐 Mã hoá &amp; Lưu bản</button>
-            <span class="encrypt-action-hint">Áp dụng cụm từ + mã khóa ở trên, xáo trộn lưới khóa &amp; dữ liệu (đảm bảo đã khóa), và <b>lưu luôn 1 bản</b> riêng trên trình duyệt này.</span>
-        </div>
-
-        <div class="storage-bar" id="storageBar">
-            <div class="storage-bar-info">
-                <span class="storage-bar-title" id="storageBarTitle">💾 Tự động lưu trên trình duyệt này</span>
-                <span class="storage-bar-text" id="storageBarText"></span>
-            </div>
-            <div class="button-row">
-                <button type="button" id="btnSaveCurrent" class="btn btn-cyan">💾 Lưu bản hiện tại</button>
-                <button type="button" id="btnOpenChangePassword" class="btn btn-gold">🔑 Đổi mật khẩu</button>
-                <button type="button" id="btnClearSaved" class="btn btn-danger" hidden>🗑️ Xóa bản đã lưu</button>
-            </div>
-        </div>
-
-        <div class="change-password-box" id="changePasswordBox" hidden>
-            <label for="currentPwdInput">Đổi mật khẩu riêng trên trình duyệt này</label>
-            <div class="password-row">
-                <input id="currentPwdInput" class="cyber-input" type="password" autocomplete="current-password" placeholder="Mật khẩu hiện tại...">
-                <input id="newPwdChangeInput" class="cyber-input" type="password" autocomplete="new-password" placeholder="Mật khẩu mới...">
-                <input id="confirmPwdChangeInput" class="cyber-input" type="password" autocomplete="new-password" placeholder="Nhập lại mật khẩu mới...">
-                <button type="button" id="btnToggleChangePwd" class="btn btn-ghost" aria-label="Hiện hoặc ẩn mật khẩu">👁 Hiện</button>
-                <button type="button" id="btnSaveNewPassword" class="btn btn-gold">✅ Cập nhật</button>
-                <button type="button" id="btnCancelChangePwd" class="btn btn-ghost">Hủy</button>
-            </div>
-            <p id="changePasswordMessage" class="password-message"></p>
-        </div>
-
-        <p id="settingsMessage" class="form-message"></p>
-    </section>
-
-    <!-- THÔNG BÁO BẢN ĐÃ LƯU RIÊNG TRÊN TRÌNH DUYỆT (chỉ hiện khi trình duyệt này có bản lưu) -->
-    <div class="saved-notice" id="savedNotice" hidden>
-        <div>
-            <strong id="savedNoticeTitle">💾 Đang mở bản xáo trộn đã lưu riêng trên trình duyệt này</strong>
-            <span class="saved-meta" id="savedNoticeMeta"></span>
-        </div>
-        <button type="button" id="btnRestoreSaved" class="btn btn-cyan" hidden>↺ Về bản đã lưu</button>
-    </div>
-
-    <p class="drag-hint">🖱️ <b>Máy tính:</b> nhấn giữ chuột rồi kéo. &nbsp;📱 <b>Điện thoại:</b> nhấn giữ khoảng 0,3 giây rồi kéo. Khi đưa ô vào <b>giữa hai ô</b>, hai ô hai bên sẽ tự dạt ra để mở khe — thả tay/chuột là ô nằm vào đúng khe đó.</p>
-
-    <!-- KHÓA CHỮ CÁI A-Z -->
-    <section class="showcase-panel lock-panel" aria-label="Lưới khóa chữ cái A đến Z">
-        <h3>
-            <span>1. Crypto Controller (A–Z • 26 ô)</span>
-            <span id="lockStatus" class="status-badge status-locked">🔒 CHƯA KHỚP MÃ</span>
-        </h3>
-        <p class="current-code-line">Gợi ý mã hiện tại: <b id="currentCodeDisplay">I → … → Z</b> (chỉ hiện chữ đầu và chữ cuối) — hãy xếp đúng toàn bộ dãy chữ cái mã khóa thành một dãy liên tiếp trên lưới khóa.</p>
-        <div class="grid-container decoy-grid" id="decoyGrid"></div>
-    </section>
-
-    <!-- LƯỚI DỮ LIỆU -->
-    <section class="showcase-panel data-panel" aria-label="Lưới dữ liệu Matrix">
-        <h3><span id="mainGridTitle">2. Matrix Data (6x5)</span></h3>
-        <div class="grid-container main-grid" id="mainGrid"></div>
-    </section>
-
-    <!-- KẾT QUẢ -->
-    <section class="showcase-panel output-panel" aria-label="Kết quả Output Stream">
-        <h3>3. Output Stream</h3>
-        <div class="output-container" id="outputArea">
-            <button type="button" class="btn btn-cyan btn-copy" id="btnCopy">📋 Copy</button>
-            <textarea id="textStreamLog" class="output-box" readonly placeholder="Đang tính toán chuỗi dữ liệu..."></textarea>
-        </div>
-    </section>
-</div>
-
-<script>
-    const decoyGrid = document.getElementById('decoyGrid');
-    const mainGrid = document.getElementById('mainGrid');
-    const mainGridTitle = document.getElementById('mainGridTitle');
-    const textStreamLog = document.getElementById('textStreamLog');
-    const btnCopy = document.getElementById('btnCopy');
-    const lockStatus = document.getElementById('lockStatus');
-    const currentCodeDisplay = document.getElementById('currentCodeDisplay');
-
-    const phraseInput = document.getElementById('phraseInput');
-    const splitMode = document.getElementById('splitMode');
-    const tokenCount = document.getElementById('tokenCount');
-    const btnApplyPhrase = document.getElementById('btnApplyPhrase');
-    const btnSamplePhrase = document.getElementById('btnSamplePhrase');
-    const codeInput = document.getElementById('codeInput');
-    const codePreview = document.getElementById('codePreview');
-    const codeMessage = document.getElementById('codeMessage');
-    const btnApplyCode = document.getElementById('btnApplyCode');
-    const btnRandomCode = document.getElementById('btnRandomCode');
-    const btnShuffleLock = document.getElementById('btnShuffleLock');
-    const settingsMessage = document.getElementById('settingsMessage');
-
-    const settingsPanel = document.getElementById('settingsPanel');
-    const passwordGateTitle = document.getElementById('passwordGateTitle');
-    const passwordGateText = document.getElementById('passwordGateText');
-    const btnPasswordGate = document.getElementById('btnPasswordGate');
-    const passwordBox = document.getElementById('passwordBox');
-    const settingsPasswordInput = document.getElementById('settingsPasswordInput');
-    const btnTogglePassword = document.getElementById('btnTogglePassword');
-    const btnUnlockSettings = document.getElementById('btnUnlockSettings');
-    const btnCancelPassword = document.getElementById('btnCancelPassword');
-    const passwordMessage = document.getElementById('passwordMessage');
-    const passwordSetupView = document.getElementById('passwordSetupView');
-    const passwordUnlockView = document.getElementById('passwordUnlockView');
-    const newPasswordInput = document.getElementById('newPasswordInput');
-    const confirmPasswordInput = document.getElementById('confirmPasswordInput');
-    const btnToggleSetupPassword = document.getElementById('btnToggleSetupPassword');
-    const btnCreatePassword = document.getElementById('btnCreatePassword');
-    const btnCancelSetupPassword = document.getElementById('btnCancelSetupPassword');
-    const btnForgotPassword = document.getElementById('btnForgotPassword');
-
-    const btnEncryptAndSave = document.getElementById('btnEncryptAndSave');
-    const btnOpenChangePassword = document.getElementById('btnOpenChangePassword');
-    const changePasswordBox = document.getElementById('changePasswordBox');
-    const currentPwdInput = document.getElementById('currentPwdInput');
-    const newPwdChangeInput = document.getElementById('newPwdChangeInput');
-    const confirmPwdChangeInput = document.getElementById('confirmPwdChangeInput');
-    const btnToggleChangePwd = document.getElementById('btnToggleChangePwd');
-    const btnSaveNewPassword = document.getElementById('btnSaveNewPassword');
-    const btnCancelChangePwd = document.getElementById('btnCancelChangePwd');
-    const changePasswordMessage = document.getElementById('changePasswordMessage');
-
-    const savedNotice = document.getElementById('savedNotice');
-    const savedNoticeTitle = document.getElementById('savedNoticeTitle');
-    const savedNoticeMeta = document.getElementById('savedNoticeMeta');
-    const btnRestoreSaved = document.getElementById('btnRestoreSaved');
-    const storageBar = document.getElementById('storageBar');
-    const storageBarTitle = document.getElementById('storageBarTitle');
-    const storageBarText = document.getElementById('storageBarText');
-    const btnSaveCurrent = document.getElementById('btnSaveCurrent');
-    const btnClearSaved = document.getElementById('btnClearSaved');
-
-    /* ============================================================
-       MẬT KHẨU RIÊNG TỰ THIẾT LẬP TRÊN TỪNG TRÌNH DUYỆT
-       Không dùng mật khẩu cố định — mỗi người tự tạo mật khẩu riêng
-       ở lần đầu mở, được băm (SHA-256 + salt) và lưu cục bộ.
-       ============================================================ */
-    let settingsUnlocked = false;
-    let passwordRecord = null;      // { version: 1, salt: '...', hash: '...' }
-    let passwordSessionOnly = false;
-
-    const DEFAULT_TARGET_WORDS = [
-        "board", "whiskey", "awkward", "work", "pudding", "chimney", "coin", "broken", "old",
-        "safe", "nation", "victory", "link", "safe", "lounge", "victory", "aspect", "legal",
-        "pear", "recall", "rate", "arrow", "dust", "reason", "gloom", "custom", "yellow"
-    ];
-    const MAX_TOKENS = 144;
-    const MAIN_GRID_COLUMNS = 6; // máy tính: lưới dữ liệu cùng 6 cột với lưới khóa để thẳng hàng
-
-    /* Số cột thay đổi theo bề rộng màn hình, khớp với các breakpoint CSS:
-       điện thoại rất nhỏ 2 cột, điện thoại 3 cột, máy tính bảng 4 cột, máy tính 6 cột */
-    function currentGridColumns() {
-        const width = window.innerWidth || document.documentElement.clientWidth || 1024;
-        if (width <= 380) return 2;
-        if (width <= 620) return 3;
-        if (width <= 820) return 4;
-        return MAIN_GRID_COLUMNS;
-    }
-
-    function updateMainGridTitle() {
-        const columns = currentGridColumns();
-        const rows = Math.max(1, Math.ceil(mainData.length / columns));
-        const labelRange = mainData.length ? " • ký hiệu A–" + letterLabel(mainData.length - 1) : "";
-        mainGridTitle.textContent = "2. Matrix Data (" + columns + "×" + rows + " • " + mainData.length + " ô" + labelRange + ")";
-    }
-
-    // Mảng dữ liệu lưới khóa mặc định: đủ 26 chữ cái A-Z (chữ cái và icon luôn đi cùng nhau khi kéo)
-    const DEFAULT_DECOY_DATA = [
-        { id: "A", val: "👁" }, { id: "B", val: "🔮" }, { id: "C", val: "⚡" }, { id: "D", val: "☣" }, { id: "E", val: "❖" }, { id: "F", val: "🔺" },
-        { id: "G", val: "⎔" }, { id: "H", val: "𝝮" }, { id: "I", val: "⚙" }, { id: "J", val: "✦" }, { id: "K", val: "✕" }, { id: "L", val: "🌀" },
-        { id: "M", val: "⛓" }, { id: "N", val: "⚝" }, { id: "O", val: "🔱" }, { id: "P", val: "💎" }, { id: "Q", val: "🌙" }, { id: "R", val: "⭐" },
-        { id: "S", val: "🪐" }, { id: "T", val: "🧿" }, { id: "U", val: "🗝️" }, { id: "V", val: "♜" }, { id: "W", val: "♞" }, { id: "X", val: "☾" },
-        { id: "Y", val: "✧" }, { id: "Z", val: "⌬" }
-    ];
-    const DEFAULT_DECOY_MAP = Object.fromEntries(DEFAULT_DECOY_DATA.map(item => [item.id, item.val]));
-    const MIN_LOCK_CODE_LENGTH = 8;
-    const DEFAULT_LOCK_CODE = ["I", "F", "A", "M", "K", "T", "R", "Z"]; // mã mặc định 8 chữ cái A-Z (chỉ hiển thị chữ đầu & chữ cuối)
-
-    function formatLockCodeHint(code) {
-        if (!Array.isArray(code) || code.length < 2) return "—";
-        // Chỉ hiện đúng chữ đầu và chữ cuối với một dấu ba chấm cố định, không tiết lộ số lượng ký tự
-        return code[0] + " → … → " + code[code.length - 1];
-    }
-
-    function cloneDefaultDecoyData() {
-        return DEFAULT_DECOY_DATA.map(item => ({ id: item.id, val: item.val }));
-    }
-
-    let decoyData = cloneDefaultDecoyData();
-
-    let targetTokens = [...DEFAULT_TARGET_WORDS];
-    let appliedSplitMode = 'words'; // chế độ tách của cụm từ ĐANG nạp (không đổi chỉ vì đổi dropdown)
-    let mainData = [];
-    let lockCode = [...DEFAULT_LOCK_CODE];
-    let isCorrectSequence = false;
-
-    let cachedRects = [];
-    let dragState = null;
-
-    /* ================= LƯU RIÊNG TRÊN TRÌNH DUYỆT (localStorage) =================
-       Dữ liệu chỉ nằm trong bộ nhớ cục bộ của đúng trình duyệt & thiết bị đang mở
-       (không gửi lên máy chủ), nên người khác mở cùng link sẽ không thấy bản này. */
-    const STORAGE_VERSION = 1;
-    function normalizedPathScope() {
-        try {
-            const rawPath = (window.location && window.location.pathname) ? window.location.pathname : '/';
-            return rawPath.replace(/\/index\.html?$/i, '/').replace(/\/+$/, '') || '/';
-        } catch (err) {
-            return 'default';
-        }
-    }
-    const PATH_SCOPE = normalizedPathScope();
-    const STORAGE_KEY = 'cyber_matrix_crypto_pro_saved_v' + STORAGE_VERSION + ':' + PATH_SCOPE;
-    const PASSWORD_STORAGE_KEY = 'cyber_matrix_crypto_pro_pwd_v1:' + PATH_SCOPE;
-
-    let storageBlocked = false;
-    let lastSavedFingerprint = null;
-    let lastSavedAt = null;
-    let lastSavedMatched = false;
-    let lastSavedTokenCount = 0;
-    let lastSavedCodeLabel = '';
-
-    /* --- Băm mật khẩu SHA-256 (có bản dự phòng thuần JS cho http:// hoặc file://) --- */
-    const SHA256_K = new Uint32Array([
-        0x428a2f98, 0x71374491, 0xb5c0fbcf, 0xe9b5dba5, 0x3956c25b, 0x59f111f1, 0x923f82a4, 0xab1c5ed5,
-        0xd807aa98, 0x12835b01, 0x243185be, 0x550c7dc3, 0x72be5d74, 0x80deb1fe, 0x9bdc06a7, 0xc19bf174,
-        0xe49b69c1, 0xefbe4786, 0x0fc19dc6, 0x240ca1cc, 0x2de92c6f, 0x4a7484aa, 0x5cb0a9dc, 0x76f988da,
-        0x983e5152, 0xa831c66d, 0xb00327c8, 0xbf597fc7, 0xc6e00bf3, 0xd5a79147, 0x06ca6351, 0x14292967,
-        0x27b70a85, 0x2e1b2138, 0x4d2c6dfc, 0x53380d13, 0x650a7354, 0x766a0abb, 0x81c2c92e, 0x92722c85,
-        0xa2bfe8a1, 0xa81a664b, 0xc24b8b70, 0xc76c51a3, 0xd192e819, 0xd6990624, 0xf40e3585, 0x106aa070,
-        0x19a4c116, 0x1e376c08, 0x2748774c, 0x34b0bcb5, 0x391c0cb3, 0x4ed8aa4a, 0x5b9cca4f, 0x682e6ff3,
-        0x748f82ee, 0x78a5636f, 0x84c87814, 0x8cc70208, 0x90befffa, 0xa4506ceb, 0xbef9a3f7, 0xc67178f2
-    ]);
-
-    function utf8Bytes(str) {
-        if (typeof TextEncoder !== 'undefined') {
-            return new TextEncoder().encode(str);
-        }
-        const encoded = unescape(encodeURIComponent(str));
-        const out = new Uint8Array(encoded.length);
-        for (let i = 0; i < encoded.length; i++) out[i] = encoded.charCodeAt(i);
-        return out;
-    }
-
-    function bytesToHex(bytes) {
-        let hex = '';
-        for (let i = 0; i < bytes.length; i++) {
-            hex += bytes[i].toString(16).padStart(2, '0');
-        }
-        return hex;
-    }
-
-    function sha256PureJS(bytes) {
-        const bitLen = bytes.length * 8;
-        const paddedLen = (((bytes.length + 9 + 63) >> 6) << 6);
-        const padded = new Uint8Array(paddedLen);
-        padded.set(bytes);
-        padded[bytes.length] = 0x80;
-        const view = new DataView(padded.buffer);
-        view.setUint32(paddedLen - 8, Math.floor(bitLen / 0x100000000), false);
-        view.setUint32(paddedLen - 4, bitLen >>> 0, false);
-
-        let h0 = 0x6a09e667, h1 = 0xbb67ae85, h2 = 0x3c6ef372, h3 = 0xa54ff53a;
-        let h4 = 0x510e527f, h5 = 0x9b05688c, h6 = 0x1f83d9ab, h7 = 0x5be0cd19;
-        const w = new Uint32Array(64);
-        const rotr = (x, n) => (x >>> n) | (x << (32 - n));
-
-        for (let offset = 0; offset < paddedLen; offset += 64) {
-            for (let i = 0; i < 16; i++) w[i] = view.getUint32(offset + i * 4, false);
-            for (let i = 16; i < 64; i++) {
-                const s0 = rotr(w[i - 15], 7) ^ rotr(w[i - 15], 18) ^ (w[i - 15] >>> 3);
-                const s1 = rotr(w[i - 2], 17) ^ rotr(w[i - 2], 19) ^ (w[i - 2] >>> 10);
-                w[i] = (w[i - 16] + s0 + w[i - 7] + s1) >>> 0;
-            }
-            let a = h0, b = h1, c = h2, d = h3, e = h4, f = h5, g = h6, h = h7;
-            for (let i = 0; i < 64; i++) {
-                const S1 = rotr(e, 6) ^ rotr(e, 11) ^ rotr(e, 25);
-                const ch = (e & f) ^ ((~e) & g);
-                const temp1 = (h + S1 + ch + SHA256_K[i] + w[i]) >>> 0;
-                const S0 = rotr(a, 2) ^ rotr(a, 13) ^ rotr(a, 22);
-                const maj = (a & b) ^ (a & c) ^ (b & c);
-                const temp2 = (S0 + maj) >>> 0;
-                h = g; g = f; f = e; e = (d + temp1) >>> 0;
-                d = c; c = b; b = a; a = (temp1 + temp2) >>> 0;
-            }
-            h0 = (h0 + a) >>> 0; h1 = (h1 + b) >>> 0; h2 = (h2 + c) >>> 0; h3 = (h3 + d) >>> 0;
-            h4 = (h4 + e) >>> 0; h5 = (h5 + f) >>> 0; h6 = (h6 + g) >>> 0; h7 = (h7 + h) >>> 0;
-        }
-        return [h0, h1, h2, h3, h4, h5, h6, h7].map(n => n.toString(16).padStart(8, '0')).join('');
-    }
-
-    function generateSalt() {
-        const bytes = new Uint8Array(16);
-        if (window.crypto && window.crypto.getRandomValues) {
-            window.crypto.getRandomValues(bytes);
-        } else {
-            for (let i = 0; i < bytes.length; i++) bytes[i] = Math.floor(Math.random() * 256);
-        }
-        return bytesToHex(bytes);
-    }
-
-    async function hashPassword(password, salt) {
-        const data = utf8Bytes(salt + '::' + password);
-        if (window.crypto && window.crypto.subtle && window.crypto.subtle.digest) {
-            try {
-                const digest = await window.crypto.subtle.digest('SHA-256', data);
-                return bytesToHex(new Uint8Array(digest));
-            } catch (err) {
-                // Rơi về bản thuần JS nếu môi trường không cho dùng crypto.subtle
-            }
-        }
-        return sha256PureJS(data);
-    }
-
-    function hasPassword() {
-        return Boolean(passwordRecord && typeof passwordRecord.hash === 'string' && typeof passwordRecord.salt === 'string');
-    }
-
-    function loadPasswordRecord() {
-        try {
-            const rawText = window.localStorage.getItem(PASSWORD_STORAGE_KEY);
-            if (!rawText) return null;
-            const parsed = JSON.parse(rawText);
-            if (!parsed || typeof parsed !== 'object') return null;
-            if (typeof parsed.salt !== 'string' || typeof parsed.hash !== 'string') return null;
-            if (!parsed.salt || !/^[0-9a-f]{64}$/i.test(parsed.hash)) return null;
-            return { version: 1, salt: parsed.salt, hash: parsed.hash.toLowerCase() };
-        } catch (err) {
-            return null;
-        }
-    }
-
-    function savePasswordRecord(record) {
-        passwordRecord = record;
-        try {
-            window.localStorage.setItem(PASSWORD_STORAGE_KEY, JSON.stringify(record));
-            passwordSessionOnly = false;
-            storageBlocked = false;
-            return true;
-        } catch (err) {
-            passwordSessionOnly = true;
-            const isQuota = err && (err.name === 'QuotaExceededError' || err.code === 22 || err.code === 1014);
-            if (!isQuota) storageBlocked = true;
-            return false;
-        }
-    }
-
-    async function createPasswordRecord(password) {
-        const salt = generateSalt();
-        const hash = await hashPassword(password, salt);
-        return { version: 1, salt, hash };
-    }
-
-    async function verifyPassword(input) {
-        if (!hasPassword()) return false;
-        const computed = await hashPassword(input, passwordRecord.salt);
-        if (computed.length !== passwordRecord.hash.length) return false;
-        let diff = 0;
-        for (let i = 0; i < computed.length; i++) {
-            diff |= computed.charCodeAt(i) ^ passwordRecord.hash.charCodeAt(i);
-        }
-        return diff === 0;
-    }
-
-    function detectStorage() {
-        try {
-            const ls = window.localStorage;
-            if (!ls) return false;
-            const probeKey = '__cmcp_storage_probe__';
-            ls.setItem(probeKey, '1');
-            ls.removeItem(probeKey);
-            return true;
-        } catch (err) {
-            return false;
-        }
-    }
-
-    function stateFingerprint(split, tokens, code, decoy, main) {
-        return JSON.stringify([
-            split,
-            tokens,
-            code,
-            decoy.map(item => item.id),
-            main.map(item => [item.id, item.val])
-        ]);
-    }
-
-    function isDirtyFromSaved() {
-        if (!lastSavedFingerprint) return false;
-        return stateFingerprint(appliedSplitMode, targetTokens, lockCode, decoyData, mainData) !== lastSavedFingerprint;
-    }
-
-    function formatSavedTime(isoString) {
-        if (!isoString) return 'không rõ thời gian';
-        const d = new Date(isoString);
-        if (Number.isNaN(d.getTime())) return 'không rõ thời gian';
-        const pad = n => String(n).padStart(2, '0');
-        return pad(d.getHours()) + ':' + pad(d.getMinutes()) + ':' + pad(d.getSeconds()) +
-            ' • ' + pad(d.getDate()) + '/' + pad(d.getMonth() + 1) + '/' + d.getFullYear();
-    }
-
-    function validateSavedPayload(raw) {
-        if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return null;
-        if (raw.version !== STORAGE_VERSION) return null;
-        if (raw.appliedSplitMode !== 'words' && raw.appliedSplitMode !== 'chars') return null;
-
-        if (!Array.isArray(raw.targetTokens) || raw.targetTokens.length < 1 || raw.targetTokens.length > MAX_TOKENS) return null;
-        if (!raw.targetTokens.every(t => typeof t === 'string' && t.length > 0)) return null;
-
-        if (!Array.isArray(raw.lockCode) || raw.lockCode.length < MIN_LOCK_CODE_LENGTH || raw.lockCode.length > DEFAULT_DECOY_DATA.length) return null;
-        if (!raw.lockCode.every(ch => typeof ch === 'string' && /^[A-Z]$/.test(ch))) return null;
-        if (new Set(raw.lockCode).size !== raw.lockCode.length) return null;
-
-        if (!Array.isArray(raw.decoyOrder) || raw.decoyOrder.length !== DEFAULT_DECOY_DATA.length) return null;
-        if (!raw.decoyOrder.every(id => typeof id === 'string' && Object.prototype.hasOwnProperty.call(DEFAULT_DECOY_MAP, id))) return null;
-        if (new Set(raw.decoyOrder).size !== DEFAULT_DECOY_DATA.length) return null;
-
-        if (!Array.isArray(raw.mainData) || raw.mainData.length !== raw.targetTokens.length) return null;
-        const normalizedMain = [];
-        for (let i = 0; i < raw.mainData.length; i++) {
-            const cell = raw.mainData[i];
-            if (!cell || typeof cell !== 'object') return null;
-            if (typeof cell.id !== 'string' || typeof cell.val !== 'string') return null;
-            normalizedMain.push({ id: cell.id, val: cell.val });
-        }
-        // Kiểm tra tập giá trị trong mainData khớp với targetTokens (tránh dữ liệu lưu bị hỏng/lệch)
-        const sortedTarget = [...raw.targetTokens].sort();
-        const sortedMain = normalizedMain.map(c => c.val).sort();
-        for (let i = 0; i < sortedTarget.length; i++) {
-            if (sortedTarget[i] !== sortedMain[i]) return null;
-        }
-
-        const rebuiltDecoy = raw.decoyOrder.map(id => ({ id, val: DEFAULT_DECOY_MAP[id] }));
-        const matched = findSequenceStart(rebuiltDecoy, raw.lockCode) !== -1;
-
-        return {
-            appliedSplitMode: raw.appliedSplitMode,
-            targetTokens: [...raw.targetTokens],
-            lockCode: [...raw.lockCode],
-            decoyData: rebuiltDecoy,
-            mainData: normalizedMain,
-            savedAt: typeof raw.savedAt === 'string' ? raw.savedAt : null,
-            matched
-        };
-    }
-
-    function readSavedState() {
-        try {
-            const rawText = window.localStorage.getItem(STORAGE_KEY);
-            if (!rawText) return null;
-            return validateSavedPayload(JSON.parse(rawText));
-        } catch (err) {
-            return null;
-        }
-    }
-
-    function saveStateToBrowser() {
-        const matched = findSequenceStart(decoyData, lockCode) !== -1;
-        const savedAt = new Date().toISOString();
-        const payload = {
-            version: STORAGE_VERSION,
-            savedAt,
-            appliedSplitMode,
-            targetTokens: [...targetTokens],
-            lockCode: [...lockCode],
-            decoyOrder: decoyData.map(item => item.id),
-            mainData: mainData.map(item => ({ id: item.id, val: item.val }))
-        };
-        try {
-            window.localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
-            storageBlocked = false;
-            lastSavedFingerprint = stateFingerprint(appliedSplitMode, targetTokens, lockCode, decoyData, mainData);
-            lastSavedAt = savedAt;
-            lastSavedMatched = matched;
-            lastSavedTokenCount = targetTokens.length;
-            lastSavedCodeLabel = formatLockCodeHint(lockCode);
-            resetConfirmButtons();
-            updateStorageUI();
-            return { ok: true, savedAt, matched };
-        } catch (err) {
-            const isQuota = err && (err.name === 'QuotaExceededError' || err.code === 22 || err.code === 1014);
-            if (!isQuota) storageBlocked = true;
-            updateStorageUI();
-            return { ok: false, isQuota, error: err, matched };
-        }
-    }
-
-    function applySavedState(saved) {
-        appliedSplitMode = saved.appliedSplitMode;
-        targetTokens = [...saved.targetTokens];
-        lockCode = [...saved.lockCode];
-        decoyData = saved.decoyData.map(item => ({ id: item.id, val: item.val }));
-        mainData = saved.mainData.map(item => ({ id: item.id, val: item.val }));
-
-        lastSavedFingerprint = stateFingerprint(appliedSplitMode, targetTokens, lockCode, decoyData, mainData);
-        lastSavedAt = saved.savedAt;
-        lastSavedMatched = saved.matched;
-        lastSavedTokenCount = targetTokens.length;
-        lastSavedCodeLabel = formatLockCodeHint(lockCode);
-
-        // Đồng bộ lại các ô nhập trong khung cài đặt (giữ ô mã khóa trống để không lộ toàn bộ dãy & độ dài)
-        phraseInput.value = targetTokens.join(appliedSplitMode === 'chars' ? '' : ' ');
-        splitMode.value = appliedSplitMode;
-        codeInput.value = '';
-
-        updateTokenCount();
-        renderCodePreview();
-        refreshLockState();
-        renderAll();
-        updateStorageUI();
-    }
-
-    function clearSavedStateAndReset(options = {}) {
-        try {
-            window.localStorage.removeItem(STORAGE_KEY);
-        } catch (err) {
-            storageBlocked = true;
-        }
-        lastSavedFingerprint = null;
-        lastSavedAt = null;
-        lastSavedMatched = false;
-        lastSavedTokenCount = 0;
-        lastSavedCodeLabel = '';
-
-        appliedSplitMode = 'words';
-        targetTokens = [...DEFAULT_TARGET_WORDS];
-        lockCode = [...DEFAULT_LOCK_CODE];
-        decoyData = cloneDefaultDecoyData();
-        mainData = buildMainData(targetTokens);
-
-        phraseInput.value = DEFAULT_TARGET_WORDS.join(' ');
-        splitMode.value = 'words';
-        codeInput.value = '';
-
-        shuffleMainValues();
-        updateTokenCount();
-        renderCodePreview();
-        refreshLockState();
-        renderAll();
-        resetConfirmButtons();
-        updateStorageUI();
-        if (!options.silent) {
-            showSettingsMessage("🗑️ Đã xóa bản lưu trên trình duyệt này và khôi phục dữ liệu mẫu mặc định.", "success");
-        }
-    }
-
-    function savedSummaryLabel() {
-        const parts = ["1 bản lưu"];
-        if (lastSavedTokenCount) parts.push(lastSavedTokenCount + " ô");
-        if (lastSavedCodeLabel) parts.push("gợi ý mã " + lastSavedCodeLabel);
-        parts.push("lúc " + formatSavedTime(lastSavedAt));
-        return parts.join(" • ");
-    }
-
-    function updateStorageUI() {
-        const summary = savedSummaryLabel();
-        const hasSaved = Boolean(lastSavedFingerprint);
-
-        if (!hasSaved) {
-            savedNotice.hidden = true;
-            savedNotice.classList.remove('is-unlocked-save');
-            btnRestoreSaved.hidden = true;
-        } else {
-            const dirty = isDirtyFromSaved();
-            // Tránh lặp 2 khung xanh khi khung cài đặt đang mở và chưa có thay đổi tạm trên lưới
-            savedNotice.hidden = settingsUnlocked && !dirty;
-            savedNotice.classList.toggle('is-unlocked-save', lastSavedMatched && !dirty);
-            if (dirty) {
-                savedNoticeTitle.textContent = "💾 Đang xem bản đã lưu (có thay đổi tạm thời trên lưới)";
-                savedNoticeMeta.textContent = summary + " • Bản lưu vẫn được giữ nguyên — bấm “Về bản đã lưu” hoặc tải lại trang để quay về đúng bản đó.";
-            } else if (lastSavedMatched) {
-                savedNoticeTitle.textContent = "⚠️ Đang mở bản đã lưu trên trình duyệt này (trạng thái khớp mã)";
-                savedNoticeMeta.textContent = summary + " • Chỉ trình duyệt này thấy được; người khác mở cùng link sẽ không thấy. Vào khung cài đặt bấm “Mã hoá & Lưu bản” hoặc “Xáo trộn lưới khóa” để lưu ở trạng thái khóa.";
-            } else {
-                savedNoticeTitle.textContent = "💾 Đang mở bản đã mã hoá & lưu riêng trên trình duyệt này";
-                savedNoticeMeta.textContent = summary + " • Chỉ trình duyệt & thiết bị này thấy được; người khác mở cùng link sẽ thấy dữ liệu mẫu mặc định.";
-            }
-            btnRestoreSaved.hidden = !dirty;
-        }
-
-        if (storageBlocked) {
-            storageBar.className = 'storage-bar is-blocked';
-            storageBarTitle.textContent = "⚠️ Không thể lưu vào trình duyệt này";
-            storageBarText.textContent = "Trình duyệt hoặc khung xem trước hiện đang chặn bộ nhớ cục bộ (localStorage). Hãy mở trực tiếp file hoặc đường link trên trình duyệt thông thường để tự động lưu.";
-            btnSaveCurrent.disabled = true;
-            btnClearSaved.hidden = true;
-        } else if (hasSaved) {
-            storageBar.className = lastSavedMatched ? 'storage-bar is-warning' : 'storage-bar is-saved';
-            storageBarTitle.textContent = lastSavedMatched
-                ? "⚠️ Đã lưu (đang khớp mã) trên trình duyệt này"
-                : "✅ Đang có 1 bản lưu riêng trên trình duyệt này";
-            storageBarText.textContent = summary + ". Mở lại đúng link bằng trình duyệt này sẽ tự hiện bản này; người khác mở cùng link sẽ không thấy." +
-                (lastSavedMatched ? " Lưu ý: lưới khóa hiện đang khớp mã — hãy bấm “Mã hoá & Lưu bản” hoặc “Xáo trộn lưới khóa” để lưu ở trạng thái khóa." : "");
-            btnSaveCurrent.disabled = false;
-            btnClearSaved.hidden = false;
-        } else {
-            storageBar.className = 'storage-bar';
-            storageBarTitle.textContent = "💾 Tự động lưu trên trình duyệt này";
-            storageBarText.textContent = "Chưa có bản riêng nào được lưu. Bấm “Mã hoá & Lưu bản” (hoặc các nút nạp/đổi mã/xáo trộn) để lưu ngay 1 bản cục bộ — chỉ trình duyệt này thấy được.";
-            btnSaveCurrent.disabled = false;
-            btnClearSaved.hidden = true;
-        }
-    }
-
-    function saveFeedbackSuffix(saveRes, matched) {
-        if (!saveRes.ok) {
-            return saveRes.isQuota
-                ? " ⚠️ Bộ nhớ trình duyệt đã đầy nên chưa lưu lại được."
-                : " ⚠️ Trình duyệt đang chặn bộ nhớ cục bộ (localStorage) nên chưa lưu lại được.";
-        }
-        if (matched) {
-            return " 💾 Đã lưu trên trình duyệt này — nhưng vì lưới khóa đang khớp mã, hãy bấm “🔀 Xáo trộn lưới khóa” để bản lưu ở trạng thái khóa.";
-        }
-        return " 💾 Đã tự động lưu 1 bản riêng trên trình duyệt này.";
-    }
-
-    /* Nhãn chữ cái liên tục cho lưới dữ liệu: A, B, ..., Z, AA, AB, ..., AZ, BA... */
-    function letterLabel(index) {
-        let n = index + 1;
-        let label = '';
-        while (n > 0) {
-            n -= 1;
-            label = String.fromCharCode(65 + (n % 26)) + label;
-            n = Math.floor(n / 26);
-        }
-        return label;
-    }
-
-    function shuffleArray(array) {
-        for (let i = array.length - 1; i > 0; i--) {
-            const j = Math.floor(Math.random() * (i + 1));
-            [array[i], array[j]] = [array[j], array[i]];
-        }
-        return array;
-    }
-
-    /* ================= CỤM TỪ TÙY Ý ================= */
-    function splitGraphemes(text) {
-        if (typeof Intl !== 'undefined' && Intl.Segmenter) {
-            return [...new Intl.Segmenter('vi', { granularity: 'grapheme' }).segment(text)].map(s => s.segment);
-        }
-        return Array.from(text);
-    }
-
-    function parsePhrase(raw, mode) {
-        if (mode === 'chars') {
-            return splitGraphemes(raw).map(ch => ch.trim()).filter(Boolean);
-        }
-        return raw.trim().split(/\s+/).filter(Boolean);
-    }
-
-    function currentPhraseTokens() {
-        return parsePhrase(phraseInput.value, splitMode.value);
-    }
-
-    function updateTokenCount() {
-        const tokens = currentPhraseTokens();
-        const columns = currentGridColumns();
-        const rows = Math.max(1, Math.ceil(tokens.length / columns));
-        tokenCount.textContent = tokens.length
-            ? tokens.length + " phần tử • lưới " + columns + " × " + rows
-            : "Chưa có phần tử nào";
-    }
-
-    function buildMainData(tokens) {
-        return tokens.map((val, idx) => ({ id: letterLabel(idx), val }));
-    }
-
-    function shuffleMainValues() {
-        if (mainData.length < 2) return;
-        const targetJoined = targetTokens.join('\u0001');
-        let valuesOnly = mainData.map(item => item.val);
-        // Trộn tối đa 10 lần để tránh vô tình trùng đúng cụm gốc khi còn đang khóa
-        for (let attempt = 0; attempt < 10; attempt++) {
-            shuffleArray(valuesOnly);
-            if (valuesOnly.join('\u0001') !== targetJoined) break;
-        }
-        mainData.forEach((item, idx) => { item.val = valuesOnly[idx]; });
-    }
-
-    function restoreTargetValues() {
-        mainData.forEach((item, idx) => { item.val = targetTokens[idx] || ""; });
-    }
-
-    function showSettingsMessage(text, type = "success") {
-        settingsMessage.textContent = text;
-        settingsMessage.className = "form-message " + type;
-    }
-
-    function applyPhrase() {
-        const tokens = currentPhraseTokens();
-        if (!tokens.length) {
-            showSettingsMessage("❌ Hãy nhập ít nhất một từ/ký tự cho cụm từ.", "error");
-            phraseInput.focus();
-            return;
-        }
-        if (tokens.length > MAX_TOKENS) {
-            showSettingsMessage("❌ Cụm từ có " + tokens.length + " phần tử; tối đa " + MAX_TOKENS + " phần tử để tránh trang quá nặng.", "error");
-            return;
-        }
-        targetTokens = tokens;
-        appliedSplitMode = splitMode.value;
-        mainData = buildMainData(tokens);
-        shuffleMainValues();
-        const matched = refreshLockState(); // nếu lưới khóa đang đúng mã thì tự khôi phục về cụm gốc
-        renderAll();
-        const saveRes = saveStateToBrowser();
-        showSettingsMessage(
-            "✅ Đã nạp " + tokens.length + " phần tử (" + (splitMode.value === 'chars' ? "ký tự" : "từ") + "). " +
-            (matched ? "Mã khóa đang khớp nên dữ liệu hiển thị đúng thứ tự gốc." : "Dữ liệu đã được xáo trộn — hãy xếp đúng mã khóa để khôi phục.") +
-            saveFeedbackSuffix(saveRes, matched),
-            (!saveRes.ok || matched) ? "warning" : "success"
-        );
-    }
-
-    /* ================= MÃ KHÓA CHỮ CÁI A-Z ================= */
-    function letterFromNumber(n) {
-        return String.fromCharCode(64 + n); // 1->A, 2->B, ..., 26->Z
-    }
-
-    // Chỉ dùng để tương thích cách nhập số cũ: "961" -> [9,6,1], "12041502" -> [12,4,15,2]
-    function parseContinuousDigits(raw) {
-        if (/^[1-9]+$/.test(raw) && raw.length <= 9) {
-            return raw.split('').map(Number);
-        }
-        if (raw.length % 2 === 0) {
-            const pairs = [];
-            for (let i = 0; i < raw.length; i += 2) pairs.push(Number(raw.slice(i, i + 2)));
-            if (pairs.every(n => n >= 1 && n <= 26)) return pairs;
-        }
-        const nums = [];
-        let i = 0;
-        while (i < raw.length) {
-            const two = Number(raw.slice(i, i + 2));
-            const one = Number(raw[i]);
-            if (i + 1 < raw.length && two >= 10 && two <= 26) {
-                nums.push(two);
-                i += 2;
-            } else if (one >= 1 && one <= 9) {
-                nums.push(one);
-                i += 1;
-            } else {
-                throw new Error("Ký tự “" + raw[i] + "” không đổi được thành chữ cái A–Z.");
-            }
-        }
-        return nums;
-    }
-
-    function parseLockCode(raw) {
-        const text = String(raw || "").trim();
-        if (!text) throw new Error("Hãy nhập mã khóa bằng chữ cái (ít nhất " + MIN_LOCK_CODE_LENGTH + " chữ cái A–Z).");
-        let letters = [];
-
-        if (/^\d+$/.test(text)) {
-            letters = parseContinuousDigits(text).map(letterFromNumber);
-        } else {
-            const parts = text.split(/[\s,\-–—>→;|]+/).filter(Boolean);
-            if (!parts.length) throw new Error("Mã khóa rỗng.");
-            parts.forEach(part => {
-                if (/^[A-Za-z]+$/.test(part)) {
-                    letters.push(...part.toUpperCase().split(''));
-                } else if (/^\d+$/.test(part)) {
-                    if (part.length <= 2) {
-                        const n = Number(part);
-                        if (n < 1 || n > 26) throw new Error("Số cũ " + part + " nằm ngoài phạm vi 01–26 (A–Z).");
-                        letters.push(letterFromNumber(n));
-                    } else {
-                        letters.push(...parseContinuousDigits(part).map(letterFromNumber));
-                    }
-                } else {
-                    throw new Error("“" + part + "” không phải chữ cái A–Z hợp lệ.");
+        </dialog>
+
+        <div id="toast" role="status" aria-live="polite"></div>
+
+        <script>
+            'use strict';
+            (() => {
+              const SITE = 'https://hatbui10.github.io/xephinh/';
+              const FORMAT = 'VaultA-LinkedTXT-1';
+              const ITER = 600000, MAX_FILE = 4 * 1024 * 1024;
+              const $ = id => document.getElementById(id);
+              const enc = new TextEncoder(), dec = new TextDecoder();
+              const random = n => crypto.getRandomValues(new Uint8Array(n));
+              const hex = bytes => [...bytes].map(x => x.toString(16).padStart(2,'0')).join('');
+              const uid = () => hex(random(16));
+              const norm = s => s.trim().normalize('NFC').toLowerCase();
+              const fail = s => { throw new Error(s); };
+            
+              let session = null, pending = null, editing = -1, mode = '';
+              let url = '', timer, dbPromise, generation = 0;
+            
+              const PRESETS = [
+                ['Facebook',    '📘', '#1877f2', '#00c6ff'],
+                ['Zalo',        '💬', '#0068ff', '#00b2ff'],
+                ['Gmail',       '✉️', '#ea4335', '#fbbc05'],
+                ['Instagram',   '📸', '#f09433', '#bc1888'],
+                ['TikTok',      '🎵', '#000000', '#fe2c55'],
+                ['Telegram',    '✈️', '#229ed9', '#0088cc'],
+                ['YouTube',     '▶️', '#ff0000', '#ff6b6b'],
+                ['Shopee',      '🛒', '#ee4d2d', '#ff7337'],
+                ['Lazada',      '🧡', '#f68b1e', '#e91e63'],
+                ['Game Online', '🎮', '#7b2ff7', '#f107a3'],
+                ['Pi Network',   'π', '#6a0dad', '#ffc107']
+              ];
+            
+              const EMOJIS = `
+                📘 💬 ✉️ 📸 🎵 ✈️ ▶️ 🛒 🧡 🎮
+                π ✨ 🔐 🔑 👤 👥 🛡️ 🧰 📂 📁
+                😀 😎 🥳 🤩 😊 😇 🤖 👻 🐱 🐶
+                🦊 🐼 🐯 🦁 🐸 🐙 🦋 🐝 🐬 🐢
+                🌈 ☀️ 🌙 ⭐ ⚡ 🔥 💧 ❄️ 🌸 🍀
+                🍎 🍊 🍋 🍓 🍇 🍒 🍉 🥑 🍕 ☕
+                💻 📱 ⌚ 🎧 🎤 🎬 📺 📷 💡 🖨️
+                🏠 🏢 🏦 🏫 🏥 🚗 🚲 🚀 🚆 🛳️
+                💰 💳 🪙 💎 🎁 🏆 🎯 📌 📅 📝
+                ❤️ 💛 💚 💙 💜 🖤 🤍 🔔 🎨 🧩
+              `.trim().split(/\s+/);
+            
+              function defaults() {
+                return PRESETS.map(([name,icon,c1,c2]) => ({
+                  name,icon,c1,c2,zid:'',
+                  fields:(name==='Pi Network' ? ['MK Login','MK Ví'] : ['Mật khẩu'])
+                    .map(label => ({label,value:''}))
+                }));
+              }
+              const builtIn = name => PRESETS.some(p => norm(p[0]) === norm(name));
+              const blank = () => ({
+                name:'',icon:'✨',c1:'#7928ca',c2:'#00c9ff',zid:'',
+                fields:[{label:'Mật khẩu',value:''}]
+              });
+            
+              // ---------- Giao diện chung ----------
+              function node(tag,text,cls) {
+                const n = document.createElement(tag);
+                if (text != null) n.textContent = text;
+                if (cls) n.className = cls;
+                return n;
+              }
+              function button(text,fn,cls) {
+                const b = node('button',text,cls);
+                b.type = 'button'; b.addEventListener('click',fn); return b;
+              }
+              function toast(s) {
+                clearTimeout(timer); $('toast').textContent = s;
+                timer = setTimeout(() => $('toast').textContent = '',4200);
+              }
+              function why(e) {
+                if (e?.name === 'QuotaExceededError') return 'Bộ nhớ đã đầy. Thay đổi chưa được lưu.';
+                if (e?.name === 'SecurityError') return 'Trình duyệt đang chặn bộ nhớ cục bộ.';
+                return e?.message || 'Không thể hoàn tất thao tác.';
+              }
+              function ready() {
+                if (!globalThis.crypto?.subtle) fail('Hãy mở trang trong Safari, Chrome hoặc Edge mới có hỗ trợ Web Crypto qua HTTPS.');
+              }
+              function show(id) {
+                const d = $(id), m = d.querySelector('.msg');
+                if (m) m.textContent = '';
+                d.showModal();
+              }
+              function notice(title,text,link=false) {
+                $('noticeTitle').textContent = title;
+                $('noticeText').textContent = text;
+                $('official').hidden = !link;
+                if (!$('notice').open) show('notice');
+              }
+              async function work(id,fn) {
+                const d = $(id), m = d.querySelector('.msg');
+                if (d.dataset.busy) return;
+                const stamp = generation;
+                const live = () => stamp === generation && d.open;
+                d.dataset.busy = '1';
+                const controls = [...d.querySelectorAll('button,input')].filter(x => !x.disabled);
+                controls.forEach(x => x.disabled = true);
+                m.textContent = 'Đang xử lý…';
+                try { ready(); await fn(m,live); }
+                catch(e) { if (live()) m.textContent = why(e); }
+                finally {
+                  delete d.dataset.busy;
+                  controls.forEach(x => x.disabled = false);
                 }
-            });
-        }
-
-        if (letters.length < MIN_LOCK_CODE_LENGTH) throw new Error("Mã khóa cần ít nhất " + MIN_LOCK_CODE_LENGTH + " chữ cái.");
-        if (letters.length > 26) throw new Error("Mã khóa tối đa 26 chữ cái.");
-        letters.forEach(ch => {
-            if (!/^[A-Z]$/.test(ch)) throw new Error("“" + ch + "” nằm ngoài bảng chữ cái A–Z.");
-        });
-        if (new Set(letters).size !== letters.length) {
-            throw new Error("Mỗi chữ cái chỉ xuất hiện một lần trên lưới khóa, nên mã không được trùng chữ.");
-        }
-        return letters;
-    }
-
-    function renderCodeHintChips(container, code) {
-        container.textContent = "";
-        if (!Array.isArray(code) || code.length < 2) return;
-        const items = [
-            { text: code[0], masked: false },
-            { text: "…", masked: true },
-            { text: code[code.length - 1], masked: false }
-        ];
-        items.forEach((entry, idx) => {
-            const chip = document.createElement('span');
-            chip.className = entry.masked ? 'code-chip code-chip-masked' : 'code-chip';
-            chip.textContent = entry.text;
-            if (entry.masked) chip.setAttribute('aria-label', 'các chữ cái ở giữa được ẩn');
-            container.appendChild(chip);
-            if (idx < items.length - 1) {
-                const arrow = document.createElement('span');
-                arrow.className = 'code-arrow';
-                arrow.textContent = '→';
-                container.appendChild(arrow);
-            }
-        });
-    }
-
-    function renderCodePreview() {
-        const raw = codeInput.value.trim();
-        if (!raw) {
-            renderCodeHintChips(codePreview, lockCode);
-            codeMessage.textContent = "Gợi ý mã đang dùng: " + formatLockCodeHint(lockCode) + " (để trống nếu giữ nguyên).";
-            codeMessage.className = "code-message info";
-            return null;
-        }
-        try {
-            const parsed = parseLockCode(raw);
-            renderCodeHintChips(codePreview, parsed);
-            codeMessage.textContent = "✓ Mã khóa hợp lệ (gợi ý: " + formatLockCodeHint(parsed) + ").";
-            codeMessage.className = "code-message success";
-            return parsed;
-        } catch (err) {
-            codePreview.textContent = "";
-            codeMessage.textContent = "✕ " + err.message;
-            codeMessage.className = "code-message error";
-            return null;
-        }
-    }
-
-    function updateCurrentCodeDisplay() {
-        currentCodeDisplay.textContent = formatLockCodeHint(lockCode);
-    }
-
-    function applyLockCode(options = {}) {
-        const raw = codeInput.value.trim();
-        if (!raw) {
-            codePreview.textContent = "";
-            codeMessage.textContent = "✕ Hãy nhập mã khóa mới (ít nhất " + MIN_LOCK_CODE_LENGTH + " chữ cái A–Z).";
-            codeMessage.className = "code-message error";
-            showSettingsMessage("❌ Hãy nhập mã khóa mới vào ô nhập trước khi áp dụng.", "error");
-            codeInput.focus();
-            return;
-        }
-        const parsed = renderCodePreview();
-        if (!parsed) {
-            showSettingsMessage("❌ Mã khóa chưa hợp lệ — hãy kiểm tra dòng báo lỗi dưới ô nhập mã.", "error");
-            codeInput.focus();
-            return;
-        }
-        lockCode = parsed;
-        if (!options.keepInputVisible) {
-            codeInput.value = '';
-        }
-        renderCodePreview();
-        updateCurrentCodeDisplay();
-        const matched = refreshLockState();
-        if (!matched) shuffleMainValues();
-        renderAll();
-        const saveRes = saveStateToBrowser();
-        const hint = formatLockCodeHint(lockCode);
-        if (options.isRandom) {
-            showSettingsMessage(
-                "🎲 Đã tạo & áp dụng mã khóa ngẫu nhiên mới (gợi ý: " + hint + "). Hãy ghi nhớ mã đang hiện trong ô nhập — khi khóa khung hoặc tải lại trang, ô sẽ tự xóa và chỉ giữ gợi ý chữ đầu & chữ cuối." +
-                saveFeedbackSuffix(saveRes, matched),
-                "warning"
-            );
-        } else {
-            showSettingsMessage(
-                "🔐 Đã đổi mã khóa (gợi ý: " + hint + "). " +
-                (matched ? "Lưới khóa hiện tại đang khớp mã này nên dữ liệu đã được khôi phục." : "Hãy kéo các ô trên lưới khóa đúng toàn bộ dãy mã khóa thành một hàng liên tiếp.") +
-                saveFeedbackSuffix(saveRes, matched),
-                (!saveRes.ok || matched) ? "warning" : "success"
-            );
-        }
-    }
-
-    function randomLockCode() {
-        // Chọn độ dài ngẫu nhiên từ 8 đến 12 chữ cái (không hiển thị con số này ra giao diện)
-        const length = MIN_LOCK_CODE_LENGTH + Math.floor(Math.random() * 5);
-        const pool = shuffleArray(Array.from({ length: 26 }, (_, i) => String.fromCharCode(65 + i)));
-        codeInput.value = pool.slice(0, length).join('-');
-        applyLockCode({ keepInputVisible: true, isRandom: true });
-    }
-
-    function shuffleLockGrid() {
-        let attempts = 0;
-        do {
-            shuffleArray(decoyData);
-            attempts++;
-        } while (findSequenceStart(decoyData, lockCode) !== -1 && attempts < 200);
-        shuffleMainValues();
-        const matched = refreshLockState();
-        renderAll();
-        const saveRes = saveStateToBrowser();
-        showSettingsMessage(
-            "🔀 Đã xáo trộn lưới khóa (đảm bảo chưa vô tình trúng mã) và xáo trộn lại dữ liệu." +
-            saveFeedbackSuffix(saveRes, matched),
-            (!saveRes.ok || matched) ? "warning" : "success"
-        );
-    }
-
-    function encryptAndSave() {
-        const tokens = currentPhraseTokens();
-        if (!tokens.length) {
-            showSettingsMessage("❌ Hãy nhập ít nhất một từ/ký tự cho cụm từ trước khi mã hoá.", "error");
-            phraseInput.focus();
-            return;
-        }
-        if (tokens.length > MAX_TOKENS) {
-            showSettingsMessage("❌ Cụm từ có " + tokens.length + " phần tử; tối đa " + MAX_TOKENS + " phần tử để tránh trang quá nặng.", "error");
-            phraseInput.focus();
-            return;
-        }
-
-        const rawCode = codeInput.value.trim();
-        let nextCode = lockCode;
-        if (rawCode) {
-            const parsedCode = renderCodePreview();
-            if (!parsedCode) {
-                showSettingsMessage("❌ Mã khóa chưa hợp lệ — hãy kiểm tra dòng báo lỗi dưới ô nhập mã.", "error");
-                codeInput.focus();
-                return;
-            }
-            nextCode = parsedCode;
-        } else if (!Array.isArray(nextCode) || nextCode.length < MIN_LOCK_CODE_LENGTH) {
-            showSettingsMessage("❌ Hãy nhập mã khóa hợp lệ (ít nhất " + MIN_LOCK_CODE_LENGTH + " chữ cái) trước khi mã hoá.", "error");
-            codeInput.focus();
-            return;
-        }
-
-        targetTokens = tokens;
-        appliedSplitMode = splitMode.value;
-        lockCode = nextCode;
-        codeInput.value = '';
-        renderCodePreview();
-        mainData = buildMainData(tokens);
-
-        // Luôn xáo trộn lưới khóa để bản mã hoá đảm bảo ở trạng thái ĐÃ KHÓA
-        let attempts = 0;
-        do {
-            shuffleArray(decoyData);
-            attempts++;
-        } while (findSequenceStart(decoyData, lockCode) !== -1 && attempts < 200);
-
-        shuffleMainValues();
-        const matched = refreshLockState();
-        renderAll();
-        const saveRes = saveStateToBrowser();
-        showSettingsMessage(
-            "🔐 Đã mã hoá " + tokens.length + " phần tử (" + (appliedSplitMode === 'chars' ? "ký tự" : "từ") +
-            ") với mã khóa (gợi ý: " + formatLockCodeHint(lockCode) + ")." +
-            saveFeedbackSuffix(saveRes, matched),
-            (!saveRes.ok || matched) ? "warning" : "success"
-        );
-    }
-
-    /* ================= KIỂM TRA MÃ KHÓA ================= */
-    function findSequenceStart(data, code) {
-        if (!code.length || data.length < code.length) return -1;
-        for (let i = 0; i <= data.length - code.length; i++) {
-            let ok = true;
-            for (let j = 0; j < code.length; j++) {
-                if (data[i + j].id !== code[j]) { ok = false; break; }
-            }
-            if (ok) return i;
-        }
-        return -1;
-    }
-
-    function refreshLockState() {
-        const matched = findSequenceStart(decoyData, lockCode) !== -1;
-        isCorrectSequence = matched;
-        if (matched) {
-            lockStatus.textContent = "🔓 MẬT KHẨU KHỚP";
-            lockStatus.className = "status-badge status-unlocked";
-            restoreTargetValues();
-        } else {
-            lockStatus.textContent = "🔒 CHƯA KHỚP MÃ";
-            lockStatus.className = "status-badge status-locked";
-        }
-        updateCurrentCodeDisplay();
-        return matched;
-    }
-
-    /* ================= RENDER ================= */
-    function renderEngine(gridElement, dataArray, prefixStr) {
-        gridElement.innerHTML = '';
-        const matchStart = prefixStr === 'decoy' ? findSequenceStart(dataArray, lockCode) : -1;
-        dataArray.forEach((itemData, idx) => {
-            const item = document.createElement('div');
-            item.className = 'grid-item';
-            item.setAttribute('data-index', idx);
-            item.setAttribute('data-grid', prefixStr);
-            item.title = itemData.val;
-            if (matchStart !== -1 && idx >= matchStart && idx < matchStart + lockCode.length) {
-                item.classList.add('matched');
-            }
-
-            const label = document.createElement('span');
-            label.className = 'cell-id';
-            label.textContent = itemData.id;
-
-            const textarea = document.createElement('textarea');
-            textarea.value = itemData.val;
-            textarea.readOnly = true;
-            textarea.rows = 1;
-            if (itemData.val.length > 16) textarea.classList.add('very-long-text');
-            else if (itemData.val.length > 10) textarea.classList.add('long-text');
-
-            item.appendChild(label);
-            item.appendChild(textarea);
-            setupPointerEngine(item, dataArray, prefixStr);
-            gridElement.appendChild(item);
-        });
-    }
-
-    function renderAll() {
-        updateMainGridTitle();
-        renderEngine(decoyGrid, decoyData, 'decoy');
-        renderEngine(mainGrid, mainData, 'main');
-        updateRealTimeLog();
-    }
-
-    function autoResizeOutput() {
-        // Vùng nhìn Output Stream cố định 200px để đọc được nhiều dòng cùng lúc
-        textStreamLog.style.height = '200px';
-        textStreamLog.style.overflowY = 'auto';
-    }
-
-    function updateRealTimeLog() {
-        const joiner = appliedSplitMode === 'chars' ? '' : ' ';
-        const pureTextValues = mainData.map(item => item.val.trim() === "" ? "Ø" : item.val);
-        textStreamLog.value = pureTextValues.join(joiner);
-        autoResizeOutput();
-    }
-
-    /* ================= KÉO THẢ BẰNG CHUỘT + CẢM ỨNG (Pointer Events) ================= */
-    function cacheGridLayout(prefixStr) {
-        cachedRects = [];
-        const items = document.querySelectorAll('.grid-item[data-grid="' + prefixStr + '"]:not(.dragging)');
-        items.forEach(item => {
-            const rect = item.getBoundingClientRect();
-            cachedRects.push({
-                index: parseInt(item.getAttribute('data-index'), 10),
-                left: rect.left, right: rect.right, top: rect.top, bottom: rect.bottom,
-                width: rect.width, height: rect.height,
-                centerX: rect.left + rect.width / 2,
-                centerY: rect.top + rect.height / 2,
-                element: item
-            });
-        });
-    }
-
-    function clearShiftClasses(prefixStr) {
-        document.querySelectorAll('.grid-item[data-grid="' + prefixStr + '"]').forEach(el => {
-            el.classList.remove('part-left', 'part-right');
-        });
-    }
-
-    function positionDraggedItem(clientX, clientY) {
-        if (!dragState) return;
-        dragState.item.style.left = (clientX - dragState.offsetX) + 'px';
-        dragState.item.style.top = (clientY - dragState.offsetY) + 'px';
-    }
-
-    function updateDragTarget(clientX, clientY) {
-        if (!dragState) return;
-        const fromIndex = dragState.fromIndex;
-        let closestBox = null;
-        let minDistance = 99999;
-
-        cachedRects.forEach(box => {
-            if (box.index === fromIndex) return;
-            const dist = Math.hypot(clientX - box.centerX, clientY - box.centerY);
-            if (dist < minDistance && dist < 85) {
-                minDistance = dist;
-                closestBox = box;
-            }
-        });
-
-        clearShiftClasses(dragState.prefixStr);
-
-        if (!closestBox) {
-            dragState.insertBeforeIndex = fromIndex;
-            dragState.targetInsertIndex = fromIndex;
-            return;
-        }
-
-        /* Xác định KHE chèn nằm giữa hai ô: con trỏ ở nửa trái ô gần nhất
-           thì khe nằm trước ô đó, ở nửa phải thì khe nằm sau ô đó. */
-        const insertBeforeIndex = clientX >= closestBox.centerX
-            ? closestBox.index + 1
-            : closestBox.index;
-        dragState.insertBeforeIndex = insertBeforeIndex;
-
-        // Đổi khe chèn (theo thứ tự gốc) thành vị trí cuối sau khi rút ô đang kéo ra
-        dragState.targetInsertIndex = insertBeforeIndex > fromIndex
-            ? insertBeforeIndex - 1
-            : insertBeforeIndex;
-
-        /* Hai ô kẹp hai bên khe tự dạt ra: ô ngay trước khe sang TRÁI,
-           ô ngay sau khe sang PHẢI — mở khoảng trống cho ô đang kéo chui vào giữa */
-        cachedRects.forEach(box => {
-            if (box.index === fromIndex) return;
-            if (box.index === insertBeforeIndex - 1) {
-                box.element.classList.add('part-left');
-            } else if (box.index === insertBeforeIndex) {
-                box.element.classList.add('part-right');
-            }
-        });
-    }
-
-    function startDrag(clientX, clientY) {
-        if (!dragState || dragState.started) return;
-        const item = dragState.item;
-
-        cacheGridLayout(dragState.prefixStr);
-        const rect = item.getBoundingClientRect();
-        dragState.offsetX = dragState.startX - rect.left;
-        dragState.offsetY = dragState.startY - rect.top;
-
-        // Ô giữ chỗ giúp lưới không bị nhảy khi ô đang kéo chuyển sang position:fixed
-        const placeholder = document.createElement('div');
-        placeholder.className = 'grid-item drag-placeholder';
-        placeholder.style.height = rect.height + 'px';
-        item.before(placeholder);
-        dragState.placeholder = placeholder;
-
-        item.style.width = rect.width + 'px';
-        item.style.height = rect.height + 'px';
-        item.classList.add('dragging');
-        dragState.started = true;
-        dragState.insertBeforeIndex = dragState.fromIndex;
-        dragState.targetInsertIndex = dragState.fromIndex;
-
-        positionDraggedItem(clientX, clientY);
-        updateDragTarget(clientX, clientY);
-        if (dragState.pointerType === 'touch' && navigator.vibrate) navigator.vibrate(15);
-    }
-
-    function finishDrag(commit) {
-        if (!dragState) return;
-        const state = dragState;
-        clearTimeout(state.timer);
-        clearShiftClasses(state.prefixStr);
-        if (state.placeholder) state.placeholder.remove();
-
-        let moved = false;
-        if (state.started && commit && state.targetInsertIndex !== null && state.targetInsertIndex !== state.fromIndex) {
-            const movedData = state.dataArray.splice(state.fromIndex, 1)[0];
-            state.dataArray.splice(state.targetInsertIndex, 0, movedData);
-            moved = true;
-        }
-
-        dragState = null;
-
-        if (state.started) {
-            // Kéo lưới khóa mà vẫn chưa đúng mã thì tiếp tục xáo trộn dữ liệu (như bản gốc)
-            // Không ghi đè bản đã lưu khi người dùng kéo thử/mở khóa, để mở lại trình duyệt vẫn về đúng bản xáo trộn đã lưu.
-            if (moved && state.prefixStr === 'decoy' && findSequenceStart(decoyData, lockCode) === -1) {
-                shuffleMainValues();
-            }
-            refreshLockState();
-            renderAll();
-            updateStorageUI();
-        }
-    }
-
-    function setupPointerEngine(item, dataArray, prefixStr) {
-        item.addEventListener('contextmenu', e => e.preventDefault());
-        item.addEventListener('dragstart', e => e.preventDefault());
-
-        item.addEventListener('pointerdown', function (e) {
-            if (!e.isPrimary) return;
-            if (e.pointerType === 'mouse' && e.button !== 0) return;
-
-            dragState = {
-                item,
-                dataArray,
-                prefixStr,
-                pointerId: e.pointerId,
-                pointerType: e.pointerType || 'mouse',
-                fromIndex: parseInt(item.getAttribute('data-index'), 10),
-                startX: e.clientX,
-                startY: e.clientY,
-                offsetX: 0,
-                offsetY: 0,
-                targetInsertIndex: parseInt(item.getAttribute('data-index'), 10),
-                insertBeforeIndex: parseInt(item.getAttribute('data-index'), 10),
-                started: false,
-                placeholder: null,
-                timer: null
-            };
-
-            try { item.setPointerCapture(e.pointerId); } catch (err) { /* trình duyệt cũ không hỗ trợ cũng không sao */ }
-
-            const delay = dragState.pointerType === 'mouse' ? 110 : 300;
-            const sx = e.clientX, sy = e.clientY;
-            dragState.timer = setTimeout(() => startDrag(sx, sy), delay);
-        });
-
-        item.addEventListener('pointermove', function (e) {
-            if (!dragState || dragState.item !== item || e.pointerId !== dragState.pointerId) return;
-            const dx = e.clientX - dragState.startX;
-            const dy = e.clientY - dragState.startY;
-            const distance = Math.hypot(dx, dy);
-
-            if (!dragState.started) {
-                if (dragState.pointerType === 'mouse') {
-                    // Chuột: chỉ cần giữ và di chuyển nhẹ là bắt đầu kéo ngay
-                    if (distance > 5) {
-                        clearTimeout(dragState.timer);
-                        startDrag(e.clientX, e.clientY);
-                    } else {
-                        return;
-                    }
-                } else {
-                    // Cảm ứng: di chuyển mạnh trước khi nhấn giữ đủ lâu thì hủy ý định kéo (như bản gốc)
-                    if (distance > 12) {
-                        clearTimeout(dragState.timer);
-                        dragState = null;
-                    }
-                    return;
+              }
+              document.querySelectorAll('[data-close]').forEach(b => {
+                b.onclick = () => {
+                  const d = b.closest('dialog'); if (!d.dataset.busy) d.close();
+                };
+              });
+              document.querySelectorAll('dialog').forEach(d => {
+                d.oncancel = e => { if (d.dataset.busy) e.preventDefault(); };
+              });
+            
+              // ---------- Mã hóa ----------
+              function b64(buf) {
+                const a = new Uint8Array(buf); let s = '';
+                for (let i=0;i<a.length;i+=16384) s += String.fromCharCode(...a.subarray(i,i+16384));
+                return btoa(s);
+              }
+              function un64(s) {
+                if (typeof s !== 'string') fail('Dữ liệu mã hóa không hợp lệ.');
+                try { return Uint8Array.from(atob(s),c => c.charCodeAt(0)); }
+                catch { fail('Dữ liệu mã hóa bị hỏng.'); }
+              }
+              async function derive(pw,salt,iterations=ITER) {
+                const base = await crypto.subtle.importKey('raw',enc.encode(pw),'PBKDF2',false,['deriveKey']);
+                return crypto.subtle.deriveKey(
+                  {name:'PBKDF2',hash:'SHA-256',salt,iterations},base,
+                  {name:'AES-GCM',length:256},false,['encrypt','decrypt']
+                );
+              }
+              function gcm(iv,aad) {
+                return aad ? {name:'AES-GCM',iv,additionalData:enc.encode(aad)} : {name:'AES-GCM',iv};
+              }
+              async function seal(key,value,aad) {
+                const iv = random(12);
+                const ct = await crypto.subtle.encrypt(gcm(iv,aad),key,enc.encode(JSON.stringify(value)));
+                return {iv:b64(iv),data:b64(ct)};
+              }
+              async function unseal(key,box,aad) {
+                const bytes = await crypto.subtle.decrypt(gcm(un64(box.iv),aad),key,un64(box.data));
+                return JSON.parse(dec.decode(bytes));
+              }
+            
+              // ---------- Danh sách app và nâng cấp bản cũ ----------
+              function valid(apps) {
+                const color = s => typeof s === 'string' && /^#[0-9a-f]{6}$/i.test(s);
+                if (!Array.isArray(apps) || apps.length>500 || !apps.every(a =>
+                  a && typeof a.name==='string' && typeof a.icon==='string' &&
+                  typeof a.zid==='string' && color(a.c1) && color(a.c2) &&
+                  Array.isArray(a.fields) && a.fields.length<=64 &&
+                  a.fields.every(f => f && typeof f.label==='string' && typeof f.value==='string')
+                )) fail('Kho không hợp lệ hoặc vượt giới hạn 500 ứng dụng / 64 ô mỗi app.');
+                return apps;
+              }
+              function model(raw,legacy=false) {
+                const defs = defaults();
+                let list = Array.isArray(raw) ? raw : raw?.apps;
+                if (!Array.isArray(list) || list.length>500) fail('Không nhận diện được danh sách ứng dụng.');
+            
+                if (legacy) {
+                  // Bản A ban đầu chỉ lưu {zid,pass}, tên nằm trong danh sách cố định.
+                  list = list.map((a,i) => {
+                    if (!a || typeof a !== 'object') fail('Mục ứng dụng cũ bị lỗi.');
+                    const base = (!a.name && i<10) ? defs[i] : (defs.find(d => d.name===a.name) || blank());
+                    return {
+                      name:a.name || base.name || 'Ứng dụng',icon:a.icon || base.icon,
+                      c1:a.c1 || base.c1,c2:a.c2 || base.c2,zid:a.zid ?? '',
+                      fields:Array.isArray(a.fields) ? a.fields : [{label:'Mật khẩu',value:a.pass ?? ''}]
+                    };
+                  });
+                  // Chỉ bỏ thẻ mẫu rỗng của bản cũ, không xóa thẻ đã có ZID hoặc mật khẩu.
+                  list = list.filter(a => !(a.name==='Ứng dụng' && a.icon==='✨' && a.zid==='' &&
+                    a.c1==='#7928ca' && a.c2==='#00c9ff' && a.fields.length===1 &&
+                    a.fields[0]?.label==='Mật khẩu' && a.fields[0]?.value===''));
                 }
-            }
+            
+                const rest = valid(list).slice();
+                const ordered = defs.map(d => {
+                  const i = rest.findIndex(a => norm(a.name)===norm(d.name));
+                  if (i<0) return d;
+                  const old = rest.splice(i,1)[0];
+                  let fields = old.fields.map(f => ({label:f.label,value:f.value}));
+                  if (d.name==='Pi Network') {
+                    // Giữ giá trị cũ khi đổi nhãn “Mật khẩu” thành “MK Login”.
+                    const take = (label,aliases) => {
+                      let j = fields.findIndex(f => norm(f.label)===norm(label));
+                      if (j<0) j = fields.findIndex(f => aliases.includes(norm(f.label)));
+                      return {label,value:j<0 ? '' : fields.splice(j,1)[0].value};
+                    };
+                    const login = take('MK Login',['mật khẩu','mật khẩu đăng nhập','mk đăng nhập']);
+                    const wallet = take('MK Ví',['mật khẩu ví']);
+                    fields = [login,wallet,...fields];
+                  } else if (!fields.length) fields = d.fields;
+                  return {...old,name:d.name,fields};
+                });
+                return valid([...ordered,...rest]);
+              }
+            
+              // ---------- Bộ nhớ cục bộ ----------
+              function storage() {
+                let key = 'vault_users_v2', raw = localStorage.getItem(key);
+                if (raw===null && localStorage.getItem('vault_users_v3')!==null) {
+                  key = 'vault_users_v3'; raw = localStorage.getItem(key);
+                }
+                let list;
+                try { list = raw===null ? [] : JSON.parse(raw); } catch {}
+                if (!Array.isArray(list) || !list.every(r => r && r.id && typeof r.username==='string'))
+                  fail('Danh sách người dùng bị lỗi. Trang sẽ không ghi đè dữ liệu.');
+                return {key,list};
+              }
+              function update(fn) {
+                const run = () => {
+                  const {key,list} = storage(); fn(list);
+                  localStorage.setItem(key,JSON.stringify(list));
+                };
+                return location.protocol==='https:' && navigator.locks?.request
+                  ? navigator.locks.request('vault-a-write',run) : run();
+              }
+              function match(list,r) {
+                const i = list.findIndex(x => x.id===r.id);
+                if (i<0 || (list[i].rev ?? list[i].encData)!==(r.rev ?? r.encData))
+                  fail('Kho đã thay đổi ở tab khác. Hãy khóa rồi mở lại.');
+                return i;
+              }
+              function deviceId() {
+                let id = localStorage.getItem('vault_device_id');
+                if (!id) { id = 'DEV-' + hex(random(6)).toUpperCase(); localStorage.setItem('vault_device_id',id); }
+                return id;
+              }
+              function db() {
+                if (!window.indexedDB) fail('Trình duyệt không hỗ trợ lưu khóa cục bộ.');
+                if (!dbPromise) dbPromise = new Promise((ok,no) => {
+                  const r = indexedDB.open('vault-a-browser-key-1',1);
+                  r.onupgradeneeded = () => r.result.createObjectStore('keys');
+                  r.onsuccess = () => ok(r.result);
+                  r.onerror = () => no(r.error);
+                }).catch(e => { dbPromise=null; throw e; });
+                return dbPromise;
+              }
+              async function device(create) {
+                const database = await db();
+                const get = () => new Promise((ok,no) => {
+                  const r = database.transaction('keys').objectStore('keys').get('browser');
+                  r.onsuccess = () => ok(r.result); r.onerror = () => no(r.error);
+                });
+                let d = await get();
+                if (d || !create) return d;
+                d = {tag:uid(),key:await crypto.subtle.generateKey(
+                  {name:'HMAC',hash:'SHA-256',length:256},false,['sign']
+                )};
+                try {
+                  await new Promise((ok,no) => {
+                    const t = database.transaction('keys','readwrite');
+                    t.oncomplete = ok; t.onabort = () => no(t.error);
+                    t.objectStore('keys').add(d,'browser');
+                  });
+                  return d;
+                } catch(e) {
+                  const other = await get(); if (other) return other;
+                  throw e;
+                }
+              }
+              async function checkDevice(r) {
+                ready();
+                if (r.ver===4) {
+                  const d = await device(false);
+                  if (!d || d.tag!==r.bind) fail('Không có khóa của kho trên trình duyệt này. Hãy khôi phục từ file .txt.');
+                  return d;
+                }
+                if (!r.deviceId || r.deviceId!==deviceId()) fail('Đây không phải trình duyệt đã tạo hồ sơ cũ.');
+                return null;
+              }
+              const localAAD = r => 'VaultA/local/4|' + r.id;
+              const localSalt = (d,r) => crypto.subtle.sign(
+                'HMAC',d.key,enc.encode('VaultA/salt/4|' + r.id + '|' + r.salt)
+              );
+            
+              async function openRecord(r,pw) {
+                const d = await checkDevice(r), modern = r.ver===4;
+                const salt = modern ? await localSalt(d,r) : un64(r.salt);
+                const key = await derive(pw,salt,(modern || r.avKdfVersion===1) ? ITER : 100000);
+                let raw;
+                try {
+                  raw = await unseal(key,modern?r.box:{iv:r.encIv,data:r.encData},modern?localAAD(r):'');
+                } catch { fail('Sai mật khẩu Vault hoặc dữ liệu đã bị thay đổi.'); }
+                const apps = model(raw,!modern);
+                return {r,key,apps,changed:JSON.stringify(raw)!==JSON.stringify(apps)};
+              }
+              async function register(name,pw,apps,old=null,copy=false) {
+                valid(apps);
+                const d = await device(true);
+                const r = {ver:4,id:old?.id || uid(),username:name,bind:d.tag,deviceId:deviceId(),
+                  salt:b64(random(16)),rev:uid(),createdAt:old?.createdAt || new Date().toLocaleString('vi-VN')};
+                const key = await derive(pw,await localSalt(d,r));
+                r.box = await seal(key,apps,localAAD(r));
+                await update(list => {
+                  if (old) { list[match(list,old)] = r; return; }
+                  const taken = n => list.some(x => norm(x.username)===norm(n));
+                  if (!copy && taken(name)) fail('Tên người dùng đã tồn tại.');
+                  let i=1; while (taken(r.username)) r.username = `${name} (khôi phục ${i++})`;
+                  list.push(r);
+                });
+                return {r,key,apps};
+              }
+              async function saveRecord(s,apps) {
+                valid(apps);
+                const old = s.r;
+                const r = {...old,rev:uid(),box:await seal(s.key,apps,localAAD(old))};
+                await update(list => { list[match(list,old)] = r; });
+                return {r,key:s.key,apps};
+              }
+            
+              // ---------- Danh sách người dùng ----------
+              function renderUsers() {
+                const box = $('userList'); box.replaceChildren();
+                try {
+                  const list = storage().list;
+                  $('deviceNote').textContent = '📱 Trình duyệt: ' + deviceId() + ' · Dùng file .txt để chuyển sang máy khác.';
+                  if (!list.length) {
+                    box.append(node('p','Chưa có người dùng. Hãy tạo mới hoặc khôi phục một file .txt.','small')); return;
+                  }
+                  list.forEach((r,i) => {
+                    const b = button('',async () => {
+                      try {
+                        await checkDevice(r); // Kiểm tra trước khi hỏi mật khẩu.
+                        if (!session && !document.querySelector('dialog[open]')) askAuth(r);
+                      } catch(e) { notice('🔒 Không mở được kho',why(e)); }
+                    },'user-card');
+                    const colors = [['#ff0080','#ff8a00'],['#008bc4','#35c797'],['#7928ca','#ff0080'],['#ef8024','#d9ab16']][i%4];
+                    b.style.setProperty('--a',colors[0]); b.style.setProperty('--b',colors[1]);
+                    b.append(node('span',Array.from(r.username)[0]?.toUpperCase() || '👤','avatar'),
+                      node('strong',r.username),node('span','Tạo: '+(r.createdAt || '—'),'small'),
+                      node('br'),node('span','🔑 Bấm để mở Vault','badge'));
+                    box.append(b);
+                  });
+                } catch(e) {
+                  box.append(node('p',why(e)+' Bạn vẫn có thể thử khôi phục ở chế độ chỉ xem.','small'));
+                }
+              }
+              function askAuth(r) {
+                pending = r?.id ?? null;
+                $('authForm').reset();
+                $('nameWrap').hidden = $('repeatWrap').hidden = !!r;
+                $('username').required = $('repeat').required = !r;
+                $('master').autocomplete = r?'current-password':'new-password';
+                $('authTitle').textContent = r?'🔑 '+r.username:'✨ Tạo người dùng mới';
+                $('authGo').textContent = r?'Mở Vault':'Tạo & mã hóa';
+                show('auth'); $(r?'master':'username').focus();
+              }
+              $('newUser').onclick = () => askAuth(null);
+              $('auth').onclose = () => { $('authForm').reset(); pending=null; };
+              $('authForm').onsubmit = e => {
+                e.preventDefault();
+                work('auth',async (_,live) => {
+                  const pw = $('master').value;
+                  if (pending===null) {
+                    const name = $('username').value.trim();
+                    if (!name) fail('Nhập tên người dùng.');
+                    if (pw.length<12) fail('Mật khẩu Vault mới cần ít nhất 12 ký tự.');
+                    if (pw!==$('repeat').value) fail('Hai mật khẩu không khớp.');
+                    await register(name,pw,defaults());
+                    if (!live()) return;
+                    $('auth').close(); renderUsers(); toast('Đã tạo người dùng.');
+                  } else {
+                    const r = storage().list.find(x => x.id===pending);
+                    if (!r) fail('Người dùng không còn trong danh sách.');
+                    let s = await openRecord(r,pw);
+                    if (!live()) return;
+                    // Nâng cấp kho cũ sau khi nhập đúng mật khẩu; không giữ passHash cũ.
+                    if (r.ver!==4 || 'passHash' in r) s = await register(r.username,pw,s.apps,r);
+                    else if (s.changed) s = await saveRecord(s,s.apps);
+                    if (!live()) return;
+                    session=s; $('auth').close(); renderVault();
+                  }
+                });
+              };
+            
+              // ---------- Màn hình Vault ----------
+              async function copy(value) {
+                if (!value) return;
+                try { await navigator.clipboard.writeText(value); toast('Đã chép vào clipboard.'); }
+                catch { toast('Trình duyệt chặn clipboard. Hãy hiện giá trị rồi chọn và chép thủ công.'); }
+              }
+              function infoLine(label,value,secret) {
+                const row = node('div',null,'line'), span=node('span');
+                const val=node('b',value?(secret?'••••••••':value):'—');
+                span.append(document.createTextNode(label+': '),val); row.append(span);
+                if (value && secret) {
+                  let visible=false;
+                  const eye=button('👁️',() => {
+                    visible=!visible; val.textContent=visible?value:'••••••••';
+                    eye.setAttribute('aria-pressed',String(visible));
+                  },'chip eye');
+                  eye.setAttribute('aria-label','Hiện hoặc ẩn '+label); row.append(eye);
+                }
+                if (value) row.append(button('Chép',() => copy(value),'chip'));
+                return row;
+              }
+              function renderVault() {
+                const s=session, editable=!!s.r;
+                $('home').hidden=true; $('vault').hidden=false;
+                $('vaultTitle').textContent='🔐 Vault của '+(s.r?.username ?? s.name);
+                $('exportBtn').hidden=$('deleteUser').hidden=!editable;
+                $('vaultHint').textContent=`${s.apps.length} ứng dụng · `+(editable
+                  ? 'Bấm vào ứng dụng để sửa, đổi emoji hoặc thêm ô mật khẩu.'
+                  : 'Chỉ xem tạm. Kho này không được lưu vào trình duyệt.');
+                const grid=$('appGrid'); grid.replaceChildren();
+                s.apps.forEach((a,i) => {
+                  const card=node('article',null,'app-card');
+                  card.style.setProperty('--a',a.c1); card.style.setProperty('--b',a.c2);
+                  const head=editable?button('',() => edit(i),'face'):node('div',null,'face');
+                  head.append(node('span',a.icon,'icon'),node('strong',a.name));
+                  if (editable) head.setAttribute('aria-label','Sửa '+a.name);
+                  card.append(head);
+                  const hasData=a.zid || a.fields.some(f => f.value);
+                  if (hasData || a.name==='Pi Network') {
+                    const info=node('div',null,'app-info');
+                    info.append(infoLine('🆔 ID/ZID',a.zid,false));
+                    for (const f of a.fields) info.append(infoLine('🔑 '+f.label,f.value,true));
+                    card.append(info);
+                  }
+                  if (editable) card.append(button(hasData?'Bấm để sửa →':'Bấm để nhập ID và mật khẩu →',
+                    () => edit(i),'empty edit-link'));
+                  else if (!hasData) card.append(node('span','Chưa có dữ liệu','empty'));
+                  grid.append(card);
+                });
+                if (editable) {
+                  const add=button('',() => edit(-1),'app-card add-card');
+                  add.append(node('span','＋','add-plus'),node('strong','Thêm ứng dụng'),
+                    node('span','Tên · Emoji · Màu · Mật khẩu','empty'));
+                  grid.append(add);
+                }
+              }
+              function lock() {
+                generation++; session=null; pending=null; editing=-1;
+                document.querySelectorAll('dialog[open]').forEach(d => d.close());
+                $('fields').replaceChildren(); $('appGrid').replaceChildren();
+                $('vaultTitle').textContent=''; $('vaultHint').textContent='';
+                $('vault').hidden=true; $('home').hidden=false; renderUsers();
+              }
+              $('lockBtn').onclick=lock;
+              $('deleteUser').onclick=async () => {
+                const r=session?.r;
+                if (!r || !confirm(`Xóa kho “${r.username}” trên trình duyệt này?`)) return;
+                try { await update(list => list.splice(match(list,r),1)); lock(); toast('Đã xóa kho cục bộ.'); }
+                catch(e) { toast(why(e)); }
+              };
+            
+              // ---------- Tạo app, sửa app, chọn emoji ----------
+              function fieldRow(f,fixed=false) {
+                const row=node('div',null,'field'), l=node('input'), v=node('input');
+                l.value=f.label; l.readOnly=fixed; l.placeholder='Tên ô';
+                l.setAttribute('aria-label','Tên ô mật khẩu');
+                v.type='password'; v.autocomplete='off'; v.value=f.value; v.placeholder='Mật khẩu';
+                v.setAttribute('aria-label','Giá trị '+(f.label || 'mật khẩu'));
+                row.append(l,v);
+                if (!fixed) {
+                  const del=button('✕',() => {
+                    if ($('fields').children.length<=1) {
+                      $('editor').querySelector('.msg').textContent='Hãy giữ ít nhất một ô mật khẩu.'; return;
+                    }
+                    row.remove();
+                  },'btn gray');
+                  del.setAttribute('aria-label','Xóa ô'); row.append(del);
+                }
+                $('fields').append(row);
+              }
+              function edit(i) {
+                if (!session?.r) return;
+                if (i<0 && session.apps.length>=500) return toast('Tối đa 500 ứng dụng mỗi kho.');
+                const a=i<0?blank():session.apps[i];
+                if (!a) return;
+                editing=i;
+                $('editTitle').textContent=i<0?'➕ Thêm ứng dụng mới':a.icon+' '+a.name;
+                $('appName').value=a.name; $('appName').readOnly=i>=0 && builtIn(a.name);
+                $('iconBtn').textContent=a.icon; $('appZid').value=a.zid;
+                $('color1').value=a.c1; $('color2').value=a.c2;
+                $('deleteApp').hidden=i<0 || builtIn(a.name);
+                $('saveApp').textContent=i<0?'✨ Tạo & mã hóa':'Lưu & mã hóa';
+                const pi=a.name==='Pi Network';
+                $('piNote').hidden=!pi; $('fields').replaceChildren();
+                for (const f of a.fields) fieldRow(f,pi && ['MK Login','MK Ví'].includes(f.label));
+                show('editor'); if (i<0) $('appName').focus();
+              }
+              $('editor').onclose=() => { $('editForm').reset(); $('fields').replaceChildren(); editing=-1; };
+              $('addField').onclick=() => {
+                const n=$('fields').children.length;
+                if (n>=64) { $('editor').querySelector('.msg').textContent='Tối đa 64 ô mỗi ứng dụng.'; return; }
+                fieldRow({label:'Mật khẩu '+(n+1),value:''});
+              };
+              $('randomColors').onclick=() => {
+                const pairs=PRESETS.filter(p => p[2]!==$('color1').value || p[3]!==$('color2').value);
+                const p=pairs[Math.floor(Math.random()*pairs.length)];
+                $('color1').value=p[2]; $('color2').value=p[3];
+              };
+              function chooseIcon(icon) { $('iconBtn').textContent=icon; $('picker').close(); }
+              $('iconBtn').onclick=() => {
+                const icons=[...new Set([...EMOJIS,...session.apps.map(a => a.icon),$('iconBtn').textContent].filter(Boolean))];
+                $('pickerTitle').textContent=`Chọn emoji (${icons.length})`;
+                $('emojiGrid').replaceChildren();
+                for (const icon of icons) {
+                  const b=button(icon,() => chooseIcon(icon));
+                  b.setAttribute('aria-label','Chọn '+icon);
+                  b.setAttribute('aria-pressed',String(icon===$('iconBtn').textContent));
+                  $('emojiGrid').append(b);
+                }
+                $('extraIcon').value=''; show('picker');
+              };
+              $('useIcon').onclick=() => {
+                const s=$('extraIcon').value.trim();
+                const one=typeof Intl.Segmenter==='function'
+                  ? [...new Intl.Segmenter('vi',{granularity:'grapheme'}).segment(s)].length===1
+                  : Array.from(s).length<=12;
+                if (!s || /\s/.test(s) || !one) {
+                  $('picker').querySelector('.msg').textContent='Nhập một emoji hoặc ký hiệu, ví dụ 🪐 hoặc π.'; return;
+                }
+                chooseIcon(s);
+              };
+              $('editForm').onsubmit=e => {
+                e.preventDefault();
+                work('editor',async (_,live) => {
+                  const s=session, i=editing;
+                  if (!s?.r) fail('Kho chưa mở.');
+                  const old=i<0?null:s.apps[i];
+                  const name=old && builtIn(old.name)?old.name:$('appName').value.trim();
+                  if (!name) fail('Nhập tên ứng dụng.');
+                  if ((!old || norm(name)!==norm(old.name)) && s.apps.some((a,j) => j!==i && norm(a.name)===norm(name)))
+                    fail('Tên ứng dụng đã tồn tại.');
+                  const app={
+                    name,icon:$('iconBtn').textContent || '✨',c1:$('color1').value,c2:$('color2').value,
+                    zid:$('appZid').value.trim(),fields:[...$('fields').children].map(row => ({
+                      label:row.children[0].value.trim() || 'Mật khẩu',value:row.children[1].value
+                    }))
+                  };
+                  const apps=s.apps.slice(); if (i<0) apps.push(app); else apps[i]=app;
+                  const saved=await saveRecord(s,apps);
+                  if (!live() || session!==s) return;
+                  session=saved; $('editor').close(); renderVault(); toast(i<0?'Đã tạo '+name:'Đã lưu '+name);
+                });
+              };
+              $('deleteApp').onclick=() => {
+                const s=session, i=editing, a=s?.apps[i];
+                if (!s?.r || !a || builtIn(a.name) || !confirm(`Xóa ứng dụng “${a.name}”?`)) return;
+                work('editor',async (_,live) => {
+                  const apps=s.apps.slice(); apps.splice(i,1);
+                  const saved=await saveRecord(s,apps);
+                  if (!live() || session!==s) return;
+                  session=saved; $('editor').close(); renderVault(); toast('Đã xóa ứng dụng.');
+                });
+              };
+            
+              // ---------- Xuất / khôi phục TXT ----------
+              const correctPage=() => location.href===SITE && window.self===window.top;
+              const fileAAD=FORMAT+'\n'+SITE;
+            
+              function clearPreview() {
+                $('result').hidden=true; $('cipher').value=''; $('fileInfo').textContent='';
+                $('download').removeAttribute('href'); $('download').removeAttribute('download');
+                if (url) {
+                  const old=url; url=''; setTimeout(() => URL.revokeObjectURL(old),60000);
+                }
+              }
+              function askBackup(next) {
+                if (next==='in' && !correctPage()) {
+                  notice('🔗 Mở đúng trang khôi phục','Không nhập mật khẩu ở đây. Hãy mở đúng link: '+SITE,true); return;
+                }
+                mode=next; const out=mode==='out';
+                $('backupForm').reset(); clearPreview();
+                $('backupInputs').hidden=false; $('backupGo').hidden=false;
+                $('filenameWrap').hidden=!out; $('filename').required=out;
+                $('fileWrap').hidden=$('keepWrap').hidden=out; $('backupFile').required=!out;
+                $('backupTitle').textContent=out?'⬇ Xuất file Vault đã mã hóa':'⬆ Khôi phục file Vault';
+                $('backupGo').textContent=out?'🔐 Mã hóa & xem trước':'🔓 Khôi phục';
+                $('backupHint').textContent=out
+                  ? 'Đặt tên file và xác nhận mật khẩu của kho đang mở. Nội dung được mã hóa ngay trên thiết bị.'
+                  : 'Nhập mật khẩu Vault lúc xuất file. Bỏ chọn lưu bản sao nếu bạn chỉ muốn xem tạm.';
+                show('backup'); if (out) $('filename').focus();
+              }
+              $('exportBtn').onclick=() => askBackup('out');
+              $('restoreBtn').onclick=() => askBackup('in');
+              $('backup').onclose=() => { $('backupForm').reset(); clearPreview(); mode=''; };
+            
+              function downloadName() {
+                const n=$('filename').value.trim().replace(/(?:\.txt)+$/i,'').trim();
+                if (!n || /[<>:"\/\\|?*\x00-\x1f]/.test(n) || n.endsWith('.') ||
+                    /^(con|prn|aux|nul|com[1-9]|lpt[1-9])(\.|$)/i.test(n))
+                  fail('Nhập tên file hợp lệ, ví dụ: kho-ca-nhan.');
+                return n+'.txt';
+              }
+              async function exportTxt(pw,status,live) {
+                const name=downloadName(), r=session?.r;
+                if (!r) fail('Hãy mở Vault trước khi xuất.');
+                match(storage().list,r);
+                const verified=await openRecord(r,pw); // Xác nhận đúng mật khẩu thật của kho.
+                const salt=random(16), key=await derive(pw,salt);
+                const box=await seal(key,{username:r.username,apps:verified.apps},fileAAD);
+                const content=JSON.stringify({
+                  format:FORMAT,page:SITE,algorithm:'AES-256-GCM',kdf:'PBKDF2-SHA256',
+                  iterations:ITER,salt:b64(salt),iv:box.iv,data:box.data
+                },null,2)+'\n';
+                const blob=new Blob([content],{type:'text/plain;charset=utf-8'});
+                if (blob.size>MAX_FILE) fail('File vượt giới hạn 4 MB.');
+                if (!live()) return;
+            
+                // Khung xem trước và file tải xuống dùng chính xác cùng một nội dung.
+                url=URL.createObjectURL(blob);
+                $('cipher').value=content;
+                $('fileInfo').textContent=name+' · '+(blob.size/1024).toFixed(1)+' KB';
+                $('download').href=url; $('download').download=name;
+                $('download').textContent='⬇ Tải xuống '+name;
+                $('backupInputs').hidden=$('backupGo').hidden=true; $('result').hidden=false;
+                status.textContent='✅ Đã mã hóa. Bấm nút tải bên dưới để lưu file.';
+                $('download').focus();
+              }
+              async function importTxt(pw,live) {
+                if (!correctPage()) fail('Hãy mở đúng link: '+SITE);
+                const f=$('backupFile').files[0], keep=$('keep').checked;
+                if (!f || f.size>MAX_FILE) fail('Chọn file .txt không quá 4 MB.');
+                let b;
+                try { b=JSON.parse(await f.text()); } catch { fail('Không đọc được định dạng file Vault.'); }
+            
+                const offline=b?.format==='VaultA-Offline-1';
+                if (b?.format==='VaultA-TXT-1') fail('Đây là file bản PHP cũ, cần dịch vụ khóa cũ để mở.');
+                if (!offline && b?.format!==FORMAT) fail('Không phải file sao lưu Vault A.');
+                if (!offline && (b.page!==SITE || b.algorithm!=='AES-256-GCM'))
+                  fail('File không dành cho trang này hoặc thông tin file đã bị sửa.');
+                if (b.kdf!=='PBKDF2-SHA256' || b.iterations!==ITER || typeof b.data!=='string')
+                  fail('Thông số mã hóa không hợp lệ.');
+                const salt=un64(b.salt);
+                if (salt.length!==16 || un64(b.iv).length!==12) fail('File bị hỏng.');
+            
+                const key=await derive(pw,salt);
+                let data;
+                try { data=await unseal(key,b,offline?'VaultA-Offline-1':fileAAD); }
+                catch { fail('Sai mật khẩu lúc xuất hoặc file đã bị thay đổi. Chưa có dữ liệu nào được lưu.'); }
+            
+                if (!live()) return;
+                if (!correctPage()) fail('Địa chỉ trang đã thay đổi. Vui lòng mở lại đúng link.');
+                if (typeof data?.username!=='string' || !data.username.trim()) fail('File thiếu tên người dùng.');
+                const apps=model(data.apps);
+                let s;
+                if (keep) {
+                  try { s=await register(data.username,pw,apps,null,true); }
+                  catch(e) { fail(why(e)+' Bạn có thể bỏ chọn “Lưu một bản sao” để chỉ xem tạm.'); }
+                } else s={r:null,name:data.username,apps};
+                if (!live()) return;
+                session=s; $('backup').close(); renderVault();
+                toast(s.r?'Đã khôi phục: '+s.r.username:'Đã mở ở chế độ chỉ xem tạm.');
+              }
+              $('backupForm').onsubmit=e => {
+                e.preventDefault();
+                if (!$('result').hidden) return;
+                work('backup',async (status,live) => {
+                  const pw=$('backupPw').value; $('backupPw').value='';
+                  if (mode==='out') await exportTxt(pw,status,live);
+                  else if (mode==='in') await importTxt(pw,live);
+                });
+              };
+            
+              window.addEventListener('storage',() => { if (!session) renderUsers(); });
+              window.addEventListener('pagehide',lock);
+              window.addEventListener('pageshow',e => { if (e.persisted) lock(); });
+              renderUsers();
+            })();
+        </script>
+    </body>
 
-            if (e.cancelable) e.preventDefault();
-            positionDraggedItem(e.clientX, e.clientY);
-            updateDragTarget(e.clientX, e.clientY);
-        }, { passive: false });
-
-        function endPointer(e) {
-            if (!dragState || dragState.item !== item || e.pointerId !== dragState.pointerId) return;
-            clearTimeout(dragState.timer);
-            if (!dragState.started) {
-                dragState = null;
-                return;
-            }
-            finishDrag(e.type === 'pointerup');
-        }
-
-        item.addEventListener('pointerup', endPointer);
-        item.addEventListener('pointercancel', endPointer);
-    }
-
-    /* ================= CỔNG MẬT KHẨU MỞ KHUNG THAY ĐỔI ================= */
-    function setPasswordMessage(text, type = "") {
-        passwordMessage.textContent = text;
-        passwordMessage.className = "password-message" + (type ? " " + type : "");
-    }
-
-    let clearSavedConfirm = null;
-    let samplePhraseConfirm = null;
-    let forgotPasswordConfirm = null;
-
-    function resetConfirmButtons() {
-        if (clearSavedConfirm) clearSavedConfirm.reset();
-        if (samplePhraseConfirm) samplePhraseConfirm.reset();
-        if (forgotPasswordConfirm) forgotPasswordConfirm.reset();
-    }
-
-    function createTwoStepConfirm(button, confirmLabel, onConfirm, timeoutMs = 4000) {
-        let armed = false;
-        let timer = null;
-        const defaultHTML = button.innerHTML;
-
-        function reset() {
-            armed = false;
-            clearTimeout(timer);
-            timer = null;
-            button.innerHTML = defaultHTML;
-            button.classList.remove('confirming');
-        }
-
-        function trigger() {
-            if (!armed) {
-                armed = true;
-                button.textContent = confirmLabel;
-                button.classList.add('confirming');
-                timer = setTimeout(reset, timeoutMs);
-                return false;
-            }
-            reset();
-            onConfirm();
-            return true;
-        }
-
-        return { trigger, reset };
-    }
-
-    function setChangePasswordMessage(text, type = "") {
-        changePasswordMessage.textContent = text;
-        changePasswordMessage.className = "password-message" + (type ? " " + type : "");
-    }
-
-    function setInputsHidden(inputs, toggleBtn) {
-        inputs.forEach(inp => { inp.type = "password"; });
-        if (toggleBtn) toggleBtn.textContent = "👁 Hiện";
-    }
-
-    function toggleInputsVisibility(inputs, toggleBtn, focusTarget) {
-        const showing = inputs[0] && inputs[0].type === "text";
-        inputs.forEach(inp => { inp.type = showing ? "password" : "text"; });
-        if (toggleBtn) toggleBtn.textContent = showing ? "👁 Hiện" : "🙈 Ẩn";
-        if (focusTarget) focusTarget.focus();
-    }
-
-    function shakePasswordBox() {
-        passwordBox.classList.remove('shake');
-        void passwordBox.offsetWidth;
-        passwordBox.classList.add('shake');
-    }
-
-    function updatePasswordGateUI() {
-        if (settingsUnlocked) {
-            passwordGateTitle.textContent = "🔓 Khung thay đổi đã mở";
-            passwordGateText.textContent = "Bạn đang xem khung thay đổi cụm từ & mã khóa. Bấm nút bên phải để khóa/ẩn lại.";
-            btnPasswordGate.innerHTML = "🔒 Khóa / ẩn khung";
-            return;
-        }
-        if (hasPassword()) {
-            passwordGateTitle.textContent = "🔐 Khung thay đổi đang khóa";
-            passwordGateText.textContent = "Bấm nút “Mật khẩu”, nhập mật khẩu riêng bạn đã đặt trên trình duyệt này để mở khung thay đổi cụm từ & mã khóa.";
-            btnPasswordGate.innerHTML = "🔑 Mật khẩu";
-        } else {
-            passwordGateTitle.textContent = "🔑 Chưa đặt mật khẩu riêng";
-            passwordGateText.textContent = "Mỗi người tự đặt mật khẩu riêng trên trình duyệt của mình (người khác không dùng chung). Bấm nút bên phải để tạo mật khẩu và mở khung thiết lập.";
-            btnPasswordGate.innerHTML = "🔑 Tạo mật khẩu";
-        }
-    }
-
-    function clearPasswordBoxInputs() {
-        settingsPasswordInput.value = "";
-        newPasswordInput.value = "";
-        confirmPasswordInput.value = "";
-        setInputsHidden([settingsPasswordInput], btnTogglePassword);
-        setInputsHidden([newPasswordInput, confirmPasswordInput], btnToggleSetupPassword);
-    }
-
-    function closePasswordBox() {
-        passwordBox.hidden = true;
-        passwordSetupView.hidden = true;
-        passwordUnlockView.hidden = true;
-        clearPasswordBoxInputs();
-        setPasswordMessage("");
-        if (forgotPasswordConfirm) forgotPasswordConfirm.reset();
-    }
-
-    function openPasswordBox(focus = true) {
-        passwordBox.hidden = false;
-        clearPasswordBoxInputs();
-        setPasswordMessage("");
-        if (forgotPasswordConfirm) forgotPasswordConfirm.reset();
-        if (hasPassword()) {
-            passwordSetupView.hidden = true;
-            passwordUnlockView.hidden = false;
-            if (focus) settingsPasswordInput.focus();
-        } else {
-            passwordUnlockView.hidden = true;
-            passwordSetupView.hidden = false;
-            if (storageBlocked) {
-                setPasswordMessage("⚠️ Trình duyệt/khung xem trước đang chặn localStorage — mật khẩu bạn tạo sẽ chỉ có hiệu lực trong phiên mở trang này.", "warning");
-            }
-            if (focus) newPasswordInput.focus();
-        }
-    }
-
-    function closeChangePasswordBox() {
-        changePasswordBox.hidden = true;
-        currentPwdInput.value = "";
-        newPwdChangeInput.value = "";
-        confirmPwdChangeInput.value = "";
-        setInputsHidden([currentPwdInput, newPwdChangeInput, confirmPwdChangeInput], btnToggleChangePwd);
-        setChangePasswordMessage("");
-    }
-
-    function lockSettings() {
-        settingsUnlocked = false;
-        settingsPanel.hidden = true;
-        codeInput.value = "";
-        renderCodePreview();
-        closePasswordBox();
-        closeChangePasswordBox();
-        updatePasswordGateUI();
-        resetConfirmButtons();
-        updateStorageUI();
-    }
-
-    function enterUnlockedState(message, messageType = "success") {
-        settingsUnlocked = true;
-        closePasswordBox();
-        settingsPanel.hidden = false;
-        updatePasswordGateUI();
-        updateStorageUI();
-        showSettingsMessage(message, messageType);
-        if (settingsPanel.scrollIntoView) settingsPanel.scrollIntoView({ behavior: "smooth", block: "nearest" });
-    }
-
-    async function handleCreatePassword() {
-        const pwd = newPasswordInput.value;
-        const confirmPwd = confirmPasswordInput.value;
-        if (!pwd || !pwd.trim()) {
-            setPasswordMessage("❌ Hãy nhập mật khẩu mới (không được để trống).", "error");
-            shakePasswordBox();
-            newPasswordInput.focus();
-            return;
-        }
-        if (pwd !== confirmPwd) {
-            setPasswordMessage("❌ Hai lần nhập mật khẩu chưa khớp nhau — hãy kiểm tra lại.", "error");
-            shakePasswordBox();
-            confirmPasswordInput.select();
-            confirmPasswordInput.focus();
-            return;
-        }
-        const record = await createPasswordRecord(pwd);
-        const persisted = savePasswordRecord(record);
-        const shortNote = pwd.length < 4 ? " (Gợi ý: bạn có thể đổi sang mật khẩu dài từ 4 ký tự trở lên bất cứ lúc nào.)" : "";
-        if (persisted) {
-            enterUnlockedState(
-                "✅ Đã tạo mật khẩu riêng trên trình duyệt này và mở khung thiết lập!" + shortNote,
-                "success"
-            );
-        } else {
-            enterUnlockedState(
-                "⚠️ Đã tạo mật khẩu cho phiên hiện tại và mở khung thiết lập, nhưng bộ nhớ trình duyệt đang bị chặn nên sẽ không nhớ sau khi đóng trang." + shortNote,
-                "warning"
-            );
-        }
-    }
-
-    async function unlockSettings() {
-        if (!hasPassword()) {
-            openPasswordBox(true);
-            return;
-        }
-        const ok = await verifyPassword(settingsPasswordInput.value);
-        if (ok) {
-            enterUnlockedState("🔓 Đã mở khung thay đổi. Bạn có thể sửa cụm từ, mã khóa và bấm “Mã hoá & Lưu bản”.", "success");
-        } else {
-            settingsUnlocked = false;
-            settingsPanel.hidden = true;
-            setPasswordMessage("❌ Mật khẩu chưa đúng — khung thay đổi vẫn đang bị ẩn.", "error");
-            shakePasswordBox();
-            settingsPasswordInput.select();
-            settingsPasswordInput.focus();
-        }
-    }
-
-    function handleForgotPasswordReset() {
-        try {
-            window.localStorage.removeItem(PASSWORD_STORAGE_KEY);
-        } catch (err) {
-            storageBlocked = true;
-        }
-        passwordRecord = null;
-        passwordSessionOnly = false;
-        clearSavedStateAndReset({ silent: true });
-        updatePasswordGateUI();
-        openPasswordBox(true);
-        setPasswordMessage("↺ Đã đặt lại mật khẩu và xóa bản lưu cũ trên trình duyệt này. Hãy tạo mật khẩu mới của bạn.", "warning");
-    }
-
-    async function handleChangePassword() {
-        if (!settingsUnlocked) return;
-        const cur = currentPwdInput.value;
-        const next = newPwdChangeInput.value;
-        const confirmNext = confirmPwdChangeInput.value;
-
-        if (!cur) {
-            setChangePasswordMessage("❌ Hãy nhập mật khẩu hiện tại.", "error");
-            currentPwdInput.focus();
-            return;
-        }
-        const valid = await verifyPassword(cur);
-        if (!valid) {
-            setChangePasswordMessage("❌ Mật khẩu hiện tại chưa đúng.", "error");
-            currentPwdInput.select();
-            currentPwdInput.focus();
-            return;
-        }
-        if (!next || !next.trim()) {
-            setChangePasswordMessage("❌ Hãy nhập mật khẩu mới (không được để trống).", "error");
-            newPwdChangeInput.focus();
-            return;
-        }
-        if (next !== confirmNext) {
-            setChangePasswordMessage("❌ Mật khẩu mới nhập lại chưa khớp.", "error");
-            confirmPwdChangeInput.select();
-            confirmPwdChangeInput.focus();
-            return;
-        }
-        const record = await createPasswordRecord(next);
-        const persisted = savePasswordRecord(record);
-        closeChangePasswordBox();
-        if (persisted) {
-            showSettingsMessage("✅ Đã cập nhật mật khẩu riêng trên trình duyệt này.", "success");
-        } else {
-            showSettingsMessage("⚠️ Đã cập nhật mật khẩu cho phiên hiện tại (trình duyệt đang chặn localStorage nên sẽ không lưu lâu dài).", "warning");
-        }
-    }
-
-    /* ================= SỰ KIỆN NÚT / Ô NHẬP ================= */
-    function loadSamplePhrase() {
-        phraseInput.value = DEFAULT_TARGET_WORDS.join(' ');
-        splitMode.value = 'words';
-        updateTokenCount();
-        applyPhrase();
-    }
-
-    clearSavedConfirm = createTwoStepConfirm(btnClearSaved, "⚠️ Bấm lại để xóa", clearSavedStateAndReset);
-    samplePhraseConfirm = createTwoStepConfirm(btnSamplePhrase, "⚠️ Bấm lại để ghi đè", loadSamplePhrase);
-    forgotPasswordConfirm = createTwoStepConfirm(
-        btnForgotPassword,
-        "⚠️ Bấm lại: xóa mật khẩu & bản lưu trên trình duyệt này",
-        handleForgotPasswordReset,
-        5500
-    );
-
-    phraseInput.addEventListener('input', updateTokenCount);
-    splitMode.addEventListener('change', updateTokenCount);
-    btnApplyPhrase.addEventListener('click', applyPhrase);
-    btnEncryptAndSave.addEventListener('click', encryptAndSave);
-    btnSamplePhrase.addEventListener('click', () => {
-        if (lastSavedFingerprint) {
-            samplePhraseConfirm.trigger();
-            return;
-        }
-        loadSamplePhrase();
-    });
-
-    btnSaveCurrent.addEventListener('click', () => {
-        const matched = findSequenceStart(decoyData, lockCode) !== -1;
-        const saveRes = saveStateToBrowser();
-        if (saveRes.ok) {
-            showSettingsMessage(
-                matched
-                    ? "💾 Đã lưu trạng thái hiện tại trên trình duyệt này — nhưng lưới khóa đang khớp mã. Hãy bấm “🔀 Xáo trộn lưới khóa” nếu muốn lưu ở trạng thái khóa."
-                    : "💾 Đã lưu trạng thái hiện tại riêng trên trình duyệt này.",
-                matched ? "warning" : "success"
-            );
-        } else {
-            showSettingsMessage(
-                saveRes.isQuota
-                    ? "⚠️ Không lưu được vì bộ nhớ trình duyệt đã đầy."
-                    : "⚠️ Không lưu được vì trình duyệt đang chặn bộ nhớ cục bộ (localStorage).",
-                "error"
-            );
-        }
-    });
-
-    btnClearSaved.addEventListener('click', () => {
-        if (!lastSavedFingerprint) return;
-        clearSavedConfirm.trigger();
-    });
-
-    btnRestoreSaved.addEventListener('click', () => {
-        const saved = readSavedState();
-        if (!saved) {
-            lastSavedFingerprint = null;
-            lastSavedAt = null;
-            lastSavedMatched = false;
-            lastSavedTokenCount = 0;
-            lastSavedCodeLabel = '';
-            updateStorageUI();
-            if (settingsUnlocked) {
-                showSettingsMessage("⚠️ Không tìm thấy bản lưu hợp lệ trên trình duyệt này.", "warning");
-            }
-            return;
-        }
-        applySavedState(saved);
-        if (settingsUnlocked) {
-            showSettingsMessage("↺ Đã khôi phục đúng bản xáo trộn đã lưu trên trình duyệt này.", "success");
-        }
-    });
-
-    codeInput.addEventListener('input', renderCodePreview);
-    codeInput.addEventListener('keydown', (e) => {
-        if (e.key === 'Enter' && !e.shiftKey) {
-            e.preventDefault();
-            applyLockCode();
-        }
-    });
-    btnApplyCode.addEventListener('click', () => applyLockCode());
-    btnRandomCode.addEventListener('click', randomLockCode);
-    btnShuffleLock.addEventListener('click', shuffleLockGrid);
-
-    /* Kéo thanh đáy để tăng/giảm chiều cao ô nhập (hỗ trợ cả chuột & cảm ứng) */
-    document.querySelectorAll('.resize-grip[data-target]').forEach(grip => {
-        const target = document.getElementById(grip.getAttribute('data-target'));
-        if (!target) return;
-        let resizing = null;
-
-        grip.addEventListener('pointerdown', (e) => {
-            if (!e.isPrimary) return;
-            if (e.pointerType === 'mouse' && e.button !== 0) return;
-            if (e.cancelable) e.preventDefault();
-            const computed = window.getComputedStyle(target);
-            const minH = parseFloat(computed.minHeight) || 48;
-            const maxH = parseFloat(computed.maxHeight) || 520;
-            resizing = {
-                pointerId: e.pointerId,
-                startY: e.clientY,
-                startH: target.getBoundingClientRect().height,
-                minH,
-                maxH
-            };
-            grip.classList.add('resizing');
-            try { grip.setPointerCapture(e.pointerId); } catch (err) { /* ignore */ }
-        });
-
-        grip.addEventListener('pointermove', (e) => {
-            if (!resizing || e.pointerId !== resizing.pointerId) return;
-            if (e.cancelable) e.preventDefault();
-            const nextH = Math.max(resizing.minH, Math.min(resizing.maxH, Math.round(resizing.startH + (e.clientY - resizing.startY))));
-            target.style.height = nextH + 'px';
-        }, { passive: false });
-
-        function stopResize(e) {
-            if (!resizing || e.pointerId !== resizing.pointerId) return;
-            resizing = null;
-            grip.classList.remove('resizing');
-        }
-        grip.addEventListener('pointerup', stopResize);
-        grip.addEventListener('pointercancel', stopResize);
-    });
-
-    /* Nút mở rộng / thu gọn chiều ngang ô nhập trên màn hình rộng */
-    document.querySelectorAll('.btn-mini-expand[data-expand]').forEach(btn => {
-        const field = document.getElementById(btn.getAttribute('data-expand'));
-        const textarea = document.getElementById(btn.getAttribute('data-textarea'));
-        if (!field) return;
-        btn.addEventListener('click', () => {
-            const expanded = field.classList.toggle('field-expanded');
-            btn.classList.toggle('expanded', expanded);
-            btn.textContent = expanded ? '⤡ Thu gọn' : '⤢ Mở rộng';
-            if (textarea) {
-                textarea.style.width = '';
-                textarea.focus();
-            }
-        });
-    });
-
-    btnPasswordGate.addEventListener('click', () => {
-        if (settingsUnlocked) {
-            lockSettings();
-            return;
-        }
-        if (passwordBox.hidden) {
-            openPasswordBox(true);
-        } else {
-            closePasswordBox();
-        }
-    });
-
-    btnCreatePassword.addEventListener('click', handleCreatePassword);
-    btnCancelSetupPassword.addEventListener('click', closePasswordBox);
-    btnToggleSetupPassword.addEventListener('click', () => {
-        toggleInputsVisibility([newPasswordInput, confirmPasswordInput], btnToggleSetupPassword, newPasswordInput);
-    });
-    newPasswordInput.addEventListener('keydown', (e) => {
-        if (e.key === 'Enter') confirmPasswordInput.focus();
-        if (e.key === 'Escape') closePasswordBox();
-    });
-    confirmPasswordInput.addEventListener('keydown', (e) => {
-        if (e.key === 'Enter') handleCreatePassword();
-        if (e.key === 'Escape') closePasswordBox();
-    });
-
-    btnUnlockSettings.addEventListener('click', unlockSettings);
-    btnCancelPassword.addEventListener('click', closePasswordBox);
-    settingsPasswordInput.addEventListener('keydown', (e) => {
-        if (e.key === 'Enter') unlockSettings();
-        if (e.key === 'Escape') closePasswordBox();
-    });
-    btnTogglePassword.addEventListener('click', () => {
-        toggleInputsVisibility([settingsPasswordInput], btnTogglePassword, settingsPasswordInput);
-    });
-    btnForgotPassword.addEventListener('click', () => {
-        if (!hasPassword()) return;
-        forgotPasswordConfirm.trigger();
-    });
-
-    btnOpenChangePassword.addEventListener('click', () => {
-        if (!settingsUnlocked) return;
-        if (changePasswordBox.hidden) {
-            changePasswordBox.hidden = false;
-            setChangePasswordMessage("");
-            currentPwdInput.focus();
-        } else {
-            closeChangePasswordBox();
-        }
-    });
-    btnSaveNewPassword.addEventListener('click', handleChangePassword);
-    btnCancelChangePwd.addEventListener('click', closeChangePasswordBox);
-    btnToggleChangePwd.addEventListener('click', () => {
-        toggleInputsVisibility([currentPwdInput, newPwdChangeInput, confirmPwdChangeInput], btnToggleChangePwd, currentPwdInput);
-    });
-    [currentPwdInput, newPwdChangeInput, confirmPwdChangeInput].forEach((inp, idx, arr) => {
-        inp.addEventListener('keydown', (e) => {
-            if (e.key === 'Escape') closeChangePasswordBox();
-            if (e.key === 'Enter') {
-                if (idx < arr.length - 1) arr[idx + 1].focus();
-                else handleChangePassword();
-            }
-        });
-    });
-
-    btnCopy.addEventListener('click', async () => {
-        const originalHTML = btnCopy.innerHTML;
-        try {
-            if (navigator.clipboard && navigator.clipboard.writeText) {
-                await navigator.clipboard.writeText(textStreamLog.value);
-            } else {
-                textStreamLog.focus();
-                textStreamLog.select();
-                textStreamLog.setSelectionRange(0, 999999);
-                if (!document.execCommand('copy')) throw new Error("Copy thủ công thất bại");
-            }
-            btnCopy.innerHTML = "✅ Đã copy!";
-            btnCopy.classList.add('copied');
-            setTimeout(() => {
-                btnCopy.innerHTML = originalHTML;
-                btnCopy.classList.remove('copied');
-            }, 1100);
-        } catch (err) {
-            textStreamLog.focus();
-            textStreamLog.select();
-            showSettingsMessage("⚠️ Không copy tự động được — chuỗi kết quả đã được bôi đen, hãy nhấn Ctrl+C (hoặc nhấn giữ để sao chép).", "error");
-        }
-    });
-
-    let resizeTitleTimer = null;
-    window.addEventListener('resize', () => {
-        clearTimeout(resizeTitleTimer);
-        resizeTitleTimer = setTimeout(() => {
-            updateMainGridTitle();
-            updateTokenCount();
-        }, 80);
-    });
-
-    /* ================= KHỞI TẠO ================= */
-    storageBlocked = !detectStorage();
-    passwordRecord = storageBlocked ? null : loadPasswordRecord();
-    lockSettings();              // mỗi lần mở/tải lại trang, khung thay đổi đều bị khóa sau mật khẩu riêng
-    const initialSaved = storageBlocked ? null : readSavedState();
-    if (initialSaved) {
-        // Khôi phục đúng bản đã lưu riêng trên trình duyệt này
-        applySavedState(initialSaved);
-    } else {
-        mainData = buildMainData(targetTokens);
-        updateTokenCount();
-        renderCodePreview();
-        updateCurrentCodeDisplay();
-        shuffleMainValues();     // vừa mở trang: dữ liệu đang bị xáo trộn
-        refreshLockState();
-        renderAll();
-        updateStorageUI();
-    }
-</script>
-<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"1954b47c125f43f8b4338b3c4f804e4f","spa":2}' crossorigin="anonymous"></script>
-<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a6b60f3ab985b21b',t:'MTc5NzUxMTg4OQ=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a6b60f3ab985b21b',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
 </html>
